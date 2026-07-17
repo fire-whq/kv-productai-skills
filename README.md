@@ -33,6 +33,11 @@ ProductAI 团队 Codex / WorkBuddy skills 集合，用于沉淀 JimiLife / Produ
 5. 同步到 WorkBuddy / Codex 镜像。
 6. 在真实 ProductAI 任务中验证。
 
+## History
+
+- See `CHANGELOG.md` for release-style update records.
+- See `docs/update-history.md` for migrated ProductAI skill history and mirror-sync context.
+
 ## Safety
 
 即使当前仅用于团队内部，也按可公开仓库标准检查：
