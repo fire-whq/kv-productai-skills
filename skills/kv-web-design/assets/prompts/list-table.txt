@@ -1,0 +1,19 @@
+Use $kv-web-design to generate a high-fidelity enterprise admin list page.
+
+Page type: list
+Business goal: {one measurable sentence}
+Main entity and fields: {entity, fields, statuses, actions}
+Layout:
+- Sidebar 240px, topbar 60px, page background #F6F8FC.
+- Breadcrumb matches the selected menu path.
+- Filter card and table card are separate white cards with a 16px gap.
+- Filter items use embedded labels; query and reset buttons follow the last filter item.
+- Table card contains toolbar, table, and pagination.
+
+States:
+- Loading, empty, error, normal data, disabled, permission limit.
+- At least one row action has confirmation and success/failure feedback.
+
+Output:
+- Runnable HTML or project-native UI code.
+- Component mapping, state branches, interaction notes, and acceptance criteria.

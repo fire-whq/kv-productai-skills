@@ -1,0 +1,18 @@
+Use $kv-app-design to generate a high-fidelity mobile APP live map prototype.
+
+Flow type: liveMap
+Business goal: {one measurable sentence}
+Device fields: {device name, marker, battery, signal, location mode, last update}
+
+Screens/regions:
+- Top navigation and device status chips.
+- Map canvas with marker.
+- Map controls.
+- Bottom sheet/card with address, last update, and actions.
+
+States:
+- Map loading, no location, query failed, selected marker, stale location, offline, permission denied.
+
+Output:
+- Runnable HTML or project-native mobile UI code.
+- Map interactions, state branches, and acceptance criteria.

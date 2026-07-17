@@ -1,0 +1,4 @@
+interface:
+  display_name: "KV Device Analysis"
+  short_description: "设备文档分析并输出 APP 功能、告警和指令设置"
+  default_prompt: "Use $kv-device-analysis to analyze device documents and produce APP features, alarms, and command settings."

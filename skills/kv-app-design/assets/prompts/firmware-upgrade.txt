@@ -1,0 +1,20 @@
+Use $kv-app-design to generate a high-fidelity mobile APP firmware upgrade prototype.
+
+Flow type: firmwareUpgrade
+Business goal: {one measurable sentence}
+Device/version fields: {current version, latest version, update notes, battery, online status}
+
+Screens:
+- Device home entry banner or settings row.
+- Firmware detail page.
+- Precheck result.
+- Upgrade progress.
+- Success page.
+- Failure/retry page.
+
+States:
+- Latest version, update available, precheck failed, upgrading, upgrade success, upgrade failed, offline, low battery.
+
+Output:
+- Runnable HTML or project-native mobile UI code.
+- State priority, transitions, recovery actions, and acceptance criteria.

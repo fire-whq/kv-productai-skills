@@ -1,0 +1,4 @@
+interface:
+  display_name: "KV Write PRD"
+  short_description: "生成、修订、回写原型字段并同步 TAPD 的 Markdown PRD"
+  default_prompt: "Use $kv-write-prd to analyze my request, confirm the solution, update the right-size PRD, backfill prototype fields/screenshots, and publish to TAPD if authorized."

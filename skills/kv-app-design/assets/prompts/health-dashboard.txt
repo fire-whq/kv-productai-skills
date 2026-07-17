@@ -1,0 +1,19 @@
+Use $kv-app-design to generate a high-fidelity mobile APP health/activity dashboard prototype.
+
+Flow type: healthDashboard
+Business goal: {one measurable sentence}
+Metrics: {activity, rest, steps, calories, posture, trips, routes}
+
+Screens/regions:
+- Device header.
+- Today summary.
+- KPI or goal cards.
+- Trend cards/charts.
+- Related routes or records.
+
+States:
+- Loading, no data, partial data, unsupported device, permission denied, query failed.
+
+Output:
+- Runnable HTML or project-native mobile UI code.
+- Metric definitions, state branches, and acceptance criteria.

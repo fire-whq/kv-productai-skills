@@ -1,0 +1,17 @@
+Use $kv-web-design to generate a high-fidelity enterprise admin dashboard.
+
+Page type: dashboard
+Business goal: {one measurable sentence}
+Metrics: {metric name, unit, period, trend, drill-down target}
+Layout:
+- Top filters.
+- KPI cards.
+- Chart sections.
+- Supporting table or event list.
+
+States:
+- Loading, empty, chart query failed, partial data, permission limit.
+
+Output:
+- Runnable HTML or project-native UI code.
+- Metric definitions, interaction notes, and acceptance criteria.

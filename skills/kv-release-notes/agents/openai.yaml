@@ -1,0 +1,4 @@
+interface:
+  display_name: "KV Release Notes"
+  short_description: "根据 Wiki 和 TAPD 生成面向销售和客户的版本更新说明"
+  default_prompt: "Use $kv-release-notes to generate a sales/customer-friendly product version update document for V2.x after checking Wiki and TAPD completeness."

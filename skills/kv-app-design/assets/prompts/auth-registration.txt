@@ -1,0 +1,19 @@
+Use $kv-app-design to generate a high-fidelity mobile APP registration or login prototype.
+
+Flow type: auth/onboarding
+Business goal: {one measurable sentence}
+Fields: {phone/email/country/code/password/consent}
+
+Screens:
+- Method selection if needed.
+- Account input.
+- Verification code.
+- Password/profile setup if needed.
+- Success and failure result.
+
+States:
+- Empty input, invalid format, code countdown, resend disabled, expired code, wrong code, submit loading, network error, success.
+
+Output:
+- Runnable HTML or project-native mobile UI code.
+- Screen flow, component mapping, state branches, and acceptance criteria.

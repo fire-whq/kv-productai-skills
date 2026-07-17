@@ -1,0 +1,7 @@
+interface:
+  display_name: "KV PM Work"
+  short_description: "产品台账、截图识别、查重与 TAPD 同步"
+  brand_color: "#16D9E3"
+  default_prompt: "使用 $kv-pm-work 管理产品工作记录，先查重再记录；问题完成后按需确认是否同步 TAPD 缺陷。"
+policy:
+  allow_implicit_invocation: true

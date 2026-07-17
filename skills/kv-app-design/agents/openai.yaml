@@ -1,0 +1,4 @@
+interface:
+  display_name: "KV App Design"
+  short_description: "生成、评审、截图和回写移动端 APP 高保真原型"
+  default_prompt: "Use $kv-app-design to incrementally generate or revise a high-fidelity mobile APP prototype, capture required screenshots, and prepare PRD handoff changes."

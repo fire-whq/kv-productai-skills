@@ -1,0 +1,4 @@
+interface:
+  display_name: "KV Web Design"
+  short_description: "生成、评审、截图和交接中后台 Web 高保真原型"
+  default_prompt: "Use $kv-web-design to generate or revise a high-fidelity enterprise admin Web prototype, capture required screenshots, and prepare PRD handoff fields."

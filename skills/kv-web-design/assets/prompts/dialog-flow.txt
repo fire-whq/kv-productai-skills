@@ -1,0 +1,16 @@
+Use $kv-web-design to generate a high-fidelity enterprise admin dialog flow.
+
+Page type: dialogFlow
+Business goal: {one measurable sentence}
+Dialog scope: {form dialog | confirmation | import flow}
+Requirements:
+- Dialog has title, close icon, content area, secondary cancel, primary confirm, and loading state.
+- Destructive actions name the consequence and require confirmation.
+- Import flows cover selecting file, uploading, success, failure, retry or continue.
+
+States:
+- Default, validation error, submitting/uploading, success, failure, cancel.
+
+Output:
+- Runnable HTML or project-native UI code.
+- State machine, transitions, and recovery actions.

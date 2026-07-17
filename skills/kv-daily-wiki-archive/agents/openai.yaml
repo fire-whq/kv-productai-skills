@@ -1,0 +1,6 @@
+interface:
+  display_name: "Daily Wiki Archive"
+  short_description: "日报后的 Wiki 归档建议和确认写入流程"
+  default_prompt: "Use $kv-daily-wiki-archive to generate reviewable Wiki archive suggestions from today's Product Work report."
+policy:
+  allow_implicit_invocation: true

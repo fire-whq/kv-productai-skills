@@ -1,0 +1,19 @@
+Use $kv-app-design to generate a high-fidelity mobile APP device home prototype.
+
+Flow type: deviceHome
+Business goal: {one measurable sentence}
+Device fields: {name, online status, battery, signal, location, features}
+
+Screens/regions:
+- Top device summary.
+- Map or main status area when relevant.
+- Quick action grid.
+- Device status cards.
+- Settings or details entry.
+
+States:
+- Online, offline, low battery, weak signal, stale location, busy, permission limit, feature unsupported.
+
+Output:
+- Runnable HTML or project-native mobile UI code.
+- Screen flow, component mapping, state branches, and acceptance criteria.

@@ -1,0 +1,14 @@
+Use $kv-web-design to review this enterprise admin Web prototype.
+
+Review scope:
+- Page type and business goal.
+- Layout and information density.
+- Token, spacing, and visual hierarchy.
+- Component contract match.
+- State coverage and recovery paths.
+- Accessibility baseline.
+
+Output:
+- Lead with concrete issues, ordered by severity.
+- Reference affected UI areas or files/lines when available.
+- Tie each issue to a rule in references/design-rules.md, references/component-contracts.md, or references/review-checklist.md.

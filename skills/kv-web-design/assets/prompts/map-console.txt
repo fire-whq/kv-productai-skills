@@ -1,0 +1,20 @@
+Use $kv-web-design to generate a high-fidelity enterprise admin map console.
+
+Page type: mapConsole
+Business goal: {one measurable sentence}
+Layout:
+- Sidebar 240px, topbar 60px, page background #F6F8FC.
+- Content uses three columns: customer list 260px, device list 360px, map auto.
+
+Interactions:
+- Search customer.
+- Select customer to filter devices.
+- Select device to highlight list row and map point.
+- Map point opens an information bubble.
+
+States:
+- Map loading, no device data, query failed, selected device, offline device, permission limit.
+
+Output:
+- Runnable HTML or project-native UI code.
+- Three-column linkage explanation and recovery states.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "KV Translate Doc"
+  short_description: "产品文案校验与多语言表格翻译"
+  default_prompt: "Use $kv-translate-doc to validate, optimize, and translate a ProductAI language spreadsheet."

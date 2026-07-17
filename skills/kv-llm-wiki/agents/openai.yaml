@@ -1,0 +1,4 @@
+interface:
+  display_name: "KV LLM Wiki"
+  short_description: "同步、分层、检索并校验 JimiLife 产品历史知识"
+  default_prompt: "Use $kv-llm-wiki to search historical TAPD requirements before analyzing or writing a PRD."

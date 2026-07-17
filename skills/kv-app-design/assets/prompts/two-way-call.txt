@@ -1,0 +1,19 @@
+Use $kv-app-design to generate a high-fidelity mobile APP two-way call prototype.
+
+Flow type: twoWayCall
+Business goal: {one measurable sentence}
+Device fields: {device name, avatar, online status, call capability}
+
+Screens:
+- Device entry/action state.
+- Incoming call full-screen modal.
+- Outgoing/ringing screen if needed.
+- In-call screen.
+- Missed/rejected/timeout/ended feedback.
+
+States:
+- Incoming ringing, accept, reject, outgoing dialing, connected, speaker on/off, mute on/off, minimized, device offline, timeout, call ended.
+
+Output:
+- Runnable HTML or project-native mobile UI code.
+- Call state machine, controls, feedback, and acceptance criteria.
