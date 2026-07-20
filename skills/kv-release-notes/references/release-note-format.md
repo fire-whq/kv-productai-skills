@@ -39,16 +39,16 @@ Use the same concise Markdown style as the provided version update sample, but r
 ### 版本更新内容
 ```
 
-For JimiLife release notes, use this APP version block by default unless the user or evidence provides newer values. Replace `<version>` with the current release version being generated. If several versions are merged into one release note, use the merged version label in the JimiLife APP Android/iOS rows, for example `V2.10.5 / V2.10.5.1`.
+For JimiLife release notes, add this block only after the APP release-information gate is completed. Use the four user-confirmed version numbers exactly as provided; do not derive them from the release version or substitute `TBD`. List each APP's store availability separately. If the user explicitly confirms that the version has no APP release, omit this block and the app-store availability block.
 
 ```markdown
 ### APP 版本信息
 
 **JimiLife APP**：
 
-* 安卓最新版本号：<version>
+* 安卓最新版本号：<JimiLife Android version>
 
-* iOS 最新版本号：<version>
+* iOS 最新版本号：<JimiLife iOS version>
 
 * 海外下载地址：[https://lifeapp.jimiiot.com/?appName=1005](https://lifeapp.jimiiot.com/?appName=1005)
 
@@ -56,11 +56,17 @@ For JimiLife release notes, use this APP version block by default unless the use
 
 **LocPulse APP**：
 
-* 安卓最新版本号：TBD
+* 安卓最新版本号：<LocPulse Android version>
 
-* iOS 最新版本号：TBD
+* iOS 最新版本号：<LocPulse iOS version>
 
 * 海外下载地址：[https://locpulse-app.heshnova.com/?appName=jm100001](https://locpulse-app.heshnova.com/?appName=jm100001)
+
+**应用商店上架状态**：
+
+* JimiLife：<已上架、审核中或不发布的应用商店及状态>
+
+* LocPulse：<已上架、审核中或不发布的应用商店及状态>
 ```
 
 Then add sections as needed. Omit sections with no customer-facing release content and number the remaining sections consecutively:
@@ -147,6 +153,6 @@ Do not output internal-only testing, hidden developer modes, whitelist-only tool
 - If a requirement is customer-specific, mention the customer or customer type only when Wiki/TAPD evidence supports it. Otherwise use `销售、客户（通用版）`.
 - Do not include full acceptance criteria, task breakdowns, internal debates, or raw TAPD fields.
 - Keep IDs only in internal validation notes for traceability. Do not show requirement/story IDs in feature headings.
-- Use `TBD` for missing release metadata rather than inventing dates or app statuses.
+- Use `TBD` for missing non-APP release metadata, such as dates. Never use it for APP versions or app-store availability after the APP release-information gate; request the missing information instead.
 - Do not include `内部功能`, `版本进度`, `目标客户/读者`, or `证据与校验记录` sections/fields in the generated document.
 - Default SaaS, APP, and named product-surface statuses to `已上线` unless the user or evidence provides a different value.
