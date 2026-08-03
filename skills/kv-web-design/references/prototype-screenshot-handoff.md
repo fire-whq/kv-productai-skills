@@ -76,6 +76,8 @@ Group the handoff by the PRD's existing sections: filters, list, add/edit/config
 
 ## Screenshot scope
 
+Read `prototype-screenshot-quality.md` before capture. Maintain a capture matrix of functional point, page/state, PRD location, and verification status; do not declare handoff complete until every planned row is visually verified.
+
 Capture every page or state needed for review:
 
 - List page.
@@ -110,6 +112,8 @@ Example:
 ```text
 docs/prd/V2.13.0 -分润优化需求/assets/P0003/
 ```
+
+Place each verified screenshot at the end of its matching PRD functional point in user-path order. Do not create a standalone screenshot chapter unless the user explicitly asks for an index.
 
 ## Delivery checklist
 

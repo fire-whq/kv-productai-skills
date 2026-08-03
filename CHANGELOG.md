@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Updated `kv-write-prd`, `kv-app-design`, and `kv-web-design` with grouped confirmation, readable functional-point structure, evidence-conflict handling, screenshot placement, preview-route verification, and fast-prototype boundaries.
+- Added APP and Web screenshot-quality references covering capture matrices, viewport/canvas gates, full-page handling, dialog inspection, visual verification, and PRD handoff completion rules.
+- Updated Delta PRD guidance and standard/lite templates so verified screenshots sit with their matching functional point instead of a mandatory standalone screenshot chapter.
+- Updated `kv-write-prd` with reusable PRD writing rules: functional-point structure, scoped functional paths, selective Mermaid usage with legends, rule deduplication, synchronization specifications, minimal analytics, and acceptance coverage.
+- Updated `kv-write-prd` standard and lite templates, Delta PRD guidance, and quality gates; synchronized the confirmed changes to ProductAI, WorkBuddy, and Codex mirrors.
 - Migrated prior ProductAI skill update history into `docs/update-history.md`.
 - Initial split of ProductAI `kv-*` skills into the standalone `kv-productai-skills` repository.
 - Added repository-level safety audit, validation, mirror comparison, and sync workflow scripts.

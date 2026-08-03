@@ -234,6 +234,7 @@ CREATE TABLE IF NOT EXISTS requests (
   planned_month TEXT DEFAULT '',
   planned_version TEXT DEFAULT '',
   source_issue_ids TEXT DEFAULT '',
+  customer_id TEXT DEFAULT '',
   next_step TEXT DEFAULT '',
   body TEXT DEFAULT '',
   source_path TEXT DEFAULT '',
@@ -340,6 +341,30 @@ CREATE TABLE IF NOT EXISTS daily_report_actions (
   FOREIGN KEY(report_id) REFERENCES daily_reports(id)
 );
 
+CREATE TABLE IF NOT EXISTS weekly_reports (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  period_start TEXT NOT NULL,
+  period_end TEXT NOT NULL,
+  title TEXT DEFAULT '',
+  content TEXT DEFAULT '',
+  status TEXT DEFAULT '草稿',
+  revision INTEGER DEFAULT 1,
+  source_context_json TEXT DEFAULT '{}',
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  UNIQUE(period_start, period_end, revision)
+);
+
+CREATE TABLE IF NOT EXISTS weekly_report_actions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  report_id INTEGER NOT NULL,
+  entity_type TEXT NOT NULL,
+  entity_id TEXT NOT NULL,
+  changes_json TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  FOREIGN KEY(report_id) REFERENCES weekly_reports(id)
+);
+
 CREATE INDEX IF NOT EXISTS idx_todos_status_due ON todos(status, due_at);
 CREATE INDEX IF NOT EXISTS idx_versions_status ON versions(status);
 CREATE INDEX IF NOT EXISTS idx_issues_customer ON issues(customer_id, status);
@@ -347,6 +372,8 @@ CREATE INDEX IF NOT EXISTS idx_requests_plan ON requests(planned_month, planned_
 CREATE INDEX IF NOT EXISTS idx_relations_source ON relations(source_type, source_id);
 CREATE INDEX IF NOT EXISTS idx_relations_target ON relations(target_type, target_id);
 CREATE INDEX IF NOT EXISTS idx_daily_report_actions_report ON daily_report_actions(report_id);
+CREATE INDEX IF NOT EXISTS idx_weekly_reports_period ON weekly_reports(period_start, period_end, revision);
+CREATE INDEX IF NOT EXISTS idx_weekly_report_actions_report ON weekly_report_actions(report_id);
 """
 
 
@@ -380,6 +407,7 @@ def ensure_columns(conn: sqlite3.Connection) -> None:
             "metrics_updated_at": "TEXT DEFAULT ''",
         },
         "versions": {"prd_path": "TEXT DEFAULT ''"},
+        "requests": {"customer_id": "TEXT DEFAULT ''"},
     }
     for table, columns in required.items():
         existing = {row["name"] for row in conn.execute(f"PRAGMA table_info({table})")}
@@ -400,8 +428,11 @@ def upsert_customer(conn: sqlite3.Connection, name: str, sales_owner: str = "", 
     if not name or name in {"不适用", "信息待补充", "[不适用/未填写]"}:
         return ""
     customer_id = "cust-" + safe_slug(name, "customer")
-    current = conn.execute("SELECT id, sales_owner FROM customers WHERE id = ?", (customer_id,)).fetchone()
+    current = conn.execute(
+        "SELECT id, sales_owner FROM customers WHERE id = ? OR name = ?", (customer_id, name)
+    ).fetchone()
     if current:
+        customer_id = current["id"]
         owner = sales_owner or current["sales_owner"] or ""
         conn.execute(
             "UPDATE customers SET sales_owner = ?, notes = COALESCE(NULLIF(?, ''), notes), updated_at = ? WHERE id = ?",

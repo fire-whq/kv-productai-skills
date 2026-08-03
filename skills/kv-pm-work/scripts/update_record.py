@@ -12,7 +12,7 @@ ALLOWED_FIELDS = {
     "todo": {"status", "priority", "planned_date", "due_at", "reminder_at", "completed_at", "next_step", "body"},
     "version": {"status", "priority", "progress", "planned_month", "target_release_date", "risk", "next_step", "body"},
     "issue": {"status", "priority", "planned_version", "next_step", "body"},
-    "request": {"status", "priority", "planned_month", "planned_version", "next_step", "body"},
+    "request": {"status", "priority", "planned_month", "planned_version", "customer_id", "next_step", "body"},
     "customization": {"status", "priority", "version", "due_at", "next_step", "body"},
 }
 

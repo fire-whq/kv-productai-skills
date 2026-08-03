@@ -305,6 +305,8 @@ def build_customer_records(
         add(str(item.get("customer_id") or ""), "todo", item)
     for item in customizations:
         add(str(item.get("customer_id") or ""), "customization", item)
+    for item in requests:
+        add(str(item.get("customer_id") or ""), "request", item)
 
     for relation in relations:
         source_type = relation.get("source_type")

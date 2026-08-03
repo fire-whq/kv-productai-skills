@@ -1,6 +1,6 @@
 ---
 name: kv-pm-work
-description: 管理 ProductAI 日常产品工作台账，使用 SQLite 替代 Markdown 单文件，覆盖待办、版本迭代、客户、问题、需求池、附件、关联关系、本机可编辑管理工作台、工作大屏、日报、周检视、截图识别、重复记录检查、记录合并/更新建议和 TAPD 缺陷同步。用户说“待办”“记录问题”“转入需求池”“更新版本”“客户定制”“打开工作台”“刷新工作大屏”“生成日报”“生成周检视”“查看问题清单”“查询需求”“查询版本”“查看客户管理”“同步 TAPD 缺陷”“添加图片”或要求迁移、查看、更新产品工作记录时使用。
+description: 管理 ProductAI 日常产品工作台账，使用 SQLite 替代 Markdown 单文件，覆盖待办、版本迭代、客户、问题、需求池、附件、关联关系、本机可编辑管理工作台、工作大屏、日报、周报/周检视、截图识别、重复记录检查、记录合并/更新建议和 TAPD 缺陷同步。用户说“待办”“记录问题”“转入需求池”“更新版本”“客户定制”“打开工作台”“刷新工作大屏”“生成日报”“生成周报”“生成周检视”“周报存档”“查看问题清单”“查询需求”“查询版本”“查看客户管理”“同步 TAPD 缺陷”“添加图片”或要求迁移、查看、更新产品工作记录时使用。
 ---
 
 # 产品工作管理器
@@ -66,7 +66,7 @@ python3 skills/kv-pm-work/scripts/find_similar_records.py --root ./docs/product-
 - `刷新工作大屏` / `打开工作大屏` / `打开工作台` -> 启动或继续使用 `workbench_server.py`，访问 `http://127.0.0.1:8765/`。工作台支持筛选、分组、新增、详情内直接编辑和版本/客户关联；重点事项可从大屏卡片进入对应详情。
 - `管理待办、问题、需求、客户或版本` / `查看问题清单` / `查询需求` / `查询版本` / `查看客户管理` -> 全部在 `workbench.html` 对应标签页处理；后续新增筛选、字段、交互和展示逻辑都改这套工作台，不再改旧静态 `issues.html`、`requests.html`、`versions.html`、`customers.html`。
 - `生成日报` -> 优先使用工作台 `report` 页和 `/api/summary`、`/api/reports/context` 数据；不要为了日报默认刷新旧静态 HTML 大屏。
-- `生成周检视` -> 直接从 SQLite/API 查询生成周检视内容；不要默认刷新旧静态 HTML 大屏。
+- `生成周报` / `生成周检视` -> 先运行 `build_weekly_context.py` 汇总周期内实体、完成时间和事件，再生成周报；不要默认刷新旧静态 HTML 大屏。
 
 ## 输入识别与截图处理
 
@@ -165,6 +165,24 @@ python3 skills/kv-pm-work/scripts/find_similar_records.py --root ./docs/product-
 - 如果版本号已存在，直接更新已有版本，追加新的进展、节点、风险、上线状态或 TAPD 链接，不要新增同版本号记录。
 - 如果版本号不明确、缺失或一次出现多个可能版本号，先询问用户：这次信息是追加到哪个已有版本，还是新增一个新的明确版本号；用户确认前不要写入版本记录。
 - 如果用户明确说明“这不是版本，是需求/问题/专项”，应写入对应 `request`、`issue` 或 `todo`，并从版本管理中移除错误归类。
+
+## 周报生成、校验与归档
+
+用户说“生成周报”“重新生成周报”或“周检视”时：
+
+1. 确定周期。用户指定周期优先；否则使用最近完整自然周。运行 `build_weekly_context.py --start ... --end ...` 收集上下文。不可只扫描 `events`，还必须覆盖周期内创建、更新、完成、计划日期和版本目标日期变化。
+2. 按主题聚合，同一版本号、IMEI、客户+模块、TAPD ID 优先合并；周报至少覆盖：版本/专项、产品交付与多语言、客户与定制、问题处理、下周计划。
+3. 在交付前运行 `lint_weekly_report.py`。对“已完成、已解决、已上线、已交付”但正文未体现的候选项、下周计划遗漏、日期和独立/合并上线口径冲突进行提示。遇到冲突必须标注“待确认”，不得静默修改日期或上线方式。
+4. 用户确认或说“按调整存档”后，使用 `archive_weekly_report.py` 保存正文和上下文。每次修改新增 revision，保留历史确认稿。
+5. 用户调整的周报是该周报的权威口径，但默认只归档。只有用户明确确认某个版本、待办、客户、问题或需求字段需要同步时，才回写事实表并记录 `weekly_report_actions`；无法确认的差异保留为候选，不自行判断。
+
+常用命令：
+
+```bash
+python3 skills/kv-pm-work/scripts/build_weekly_context.py --root ./docs/product-work --start 2026-07-27 --end 2026-08-02 --format json
+python3 skills/kv-pm-work/scripts/lint_weekly_report.py --root ./docs/product-work --start 2026-07-27 --end 2026-08-02 --content-file /tmp/weekly-report.txt
+python3 skills/kv-pm-work/scripts/archive_weekly_report.py --root ./docs/product-work --start 2026-07-27 --end 2026-08-02 --content-file /tmp/weekly-report.txt --status 已确认
+```
 
 ## 附件
 

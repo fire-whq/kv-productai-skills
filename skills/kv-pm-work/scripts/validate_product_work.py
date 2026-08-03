@@ -13,6 +13,7 @@ from product_work_common import RECORD_TABLES, connect, db_path, root_path
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default="./docs/product-work")
+    parser.add_argument("--legacy-static", action="store_true", help="also validate deprecated generated HTML snapshots")
     args = parser.parse_args()
     root = root_path(args.root)
     errors: list[str] = []
@@ -29,6 +30,7 @@ def main() -> int:
             for record_type, table in RECORD_TABLES.items():
                 counts[record_type] = conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
             counts["customer"] = conn.execute("SELECT COUNT(*) FROM customers").fetchone()[0]
+            counts["weekly_report"] = conn.execute("SELECT COUNT(*) FROM weekly_reports").fetchone()[0]
             for row in conn.execute("SELECT id, file_path FROM attachments").fetchall():
                 if not (root / row["file_path"]).exists():
                     errors.append(f"attachment missing: {row['id']} {row['file_path']}")
@@ -41,13 +43,34 @@ def main() -> int:
                     table = RECORD_TABLES[row["target_type"]]
                     if not conn.execute(f"SELECT 1 FROM {table} WHERE id = ?", (row["target_id"],)).fetchone():
                         warnings.append(f"dangling relation target: {row['target_type']} {row['target_id']}")
+                if row["source_type"] == "customer" and not conn.execute("SELECT 1 FROM customers WHERE id = ?", (row["source_id"],)).fetchone():
+                    warnings.append(f"dangling customer relation source: {row['source_id']}")
+                if row["target_type"] == "customer" and not conn.execute("SELECT 1 FROM customers WHERE id = ?", (row["target_id"],)).fetchone():
+                    warnings.append(f"dangling customer relation target: {row['target_id']}")
+            for table in ("customizations", "issues", "requests"):
+                for row in conn.execute(f"SELECT id, customer_id FROM {table} WHERE trim(coalesce(customer_id, '')) <> ''"):
+                    if not conn.execute("SELECT 1 FROM customers WHERE id = ?", (row["customer_id"],)).fetchone():
+                        errors.append(f"invalid {table}.customer_id: {row['id']} {row['customer_id']}")
+            for row in conn.execute("SELECT id, period_start, period_end, revision FROM weekly_reports"):
+                if row["period_start"] > row["period_end"]:
+                    errors.append(f"invalid weekly report period: {row['id']}")
+                if not isinstance(row["revision"], int) or row["revision"] < 1:
+                    errors.append(f"invalid weekly report revision: {row['id']}")
+            for row in conn.execute("SELECT report_id, entity_type, entity_id FROM weekly_report_actions"):
+                if not conn.execute("SELECT 1 FROM weekly_reports WHERE id = ?", (row["report_id"],)).fetchone():
+                    errors.append(f"invalid weekly_report_actions.report_id: {row['report_id']}")
+                if row["entity_type"] in RECORD_TABLES:
+                    table = RECORD_TABLES[row["entity_type"]]
+                    if not conn.execute(f"SELECT 1 FROM {table} WHERE id = ?", (row["entity_id"],)).fetchone():
+                        warnings.append(f"dangling weekly action entity: {row['entity_type']} {row['entity_id']}")
 
-    for filename in ("index.html", "daily.html", "weekly.html", "report.html", "issues.html", "requests.html", "versions.html", "customers.html", "dashboard-data.json"):
-        path = root / "dashboard" / filename
-        if not path.exists():
-            errors.append(f"missing dashboard output: {path}")
     data_path = root / "dashboard" / "dashboard-data.json"
-    if data_path.exists():
+    if args.legacy_static:
+        for filename in ("index.html", "daily.html", "weekly.html", "report.html", "issues.html", "requests.html", "versions.html", "customers.html", "dashboard-data.json"):
+            path = root / "dashboard" / filename
+            if not path.exists():
+                errors.append(f"missing dashboard output: {path}")
+    if args.legacy_static and data_path.exists():
         try:
             data = json.loads(data_path.read_text(encoding="utf-8"))
             for key in ("issue_list", "request_pool", "version_list", "todo_list", "version_relations", "customer_list", "customer_relations"):

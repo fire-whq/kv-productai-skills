@@ -176,8 +176,8 @@ def migrate_page(conn, wiki_root: Path, path: Path) -> dict[str, Any] | None:
             """
             INSERT OR REPLACE INTO requests(
               id, source_wiki_id, title, status, priority, planned_month, planned_version, source_issue_ids,
-              next_step, body, source_path, created_at, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+              customer_id, next_step, body, source_path, created_at, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 item_id,
@@ -188,6 +188,7 @@ def migrate_page(conn, wiki_root: Path, path: Path) -> dict[str, Any] | None:
                 normalize(meta.get("planned_month")),
                 normalize(meta.get("planned_version")),
                 source_issue_ids(meta, body),
+                customer_id,
                 next_step,
                 body,
                 rel_source_path,
