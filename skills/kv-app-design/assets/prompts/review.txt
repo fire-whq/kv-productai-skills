@@ -1,15 +1,15 @@
-Use $kv-app-design to review this mobile APP prototype.
+使用 $kv-app-design 审查此移动 APP 原型。
 
-Review scope:
-- Screen flow and navigation graph.
-- Mobile canvas and safe areas.
-- Touch targets, typography, and fixed actions.
-- Component contract match.
-- State coverage and recovery paths.
-- Device-specific preconditions and feedback.
-- Accessibility baseline.
+审查范围：
+- 页面流程和导航图。
+- 移动画布和安全区域。
+- 触控目标、排版和固定操作。
+- 组件契约匹配情况。
+- 状态覆盖和恢复路径。
+- 设备特定的前置条件和反馈。
+- 无障碍基线。
 
-Output:
-- Lead with concrete issues, ordered by severity.
-- Reference affected screens or files/lines when available.
-- Tie each issue to a rule in references/mobile-design-rules.md, references/app-component-contracts.md, or references/review-checklist.md.
+输出：
+- 先列出具体问题，并按严重程度排序。
+- 可用时引用受影响的页面或文件/行。
+- 将每个问题关联至 references/mobile-design-rules.md、references/app-component-contracts.md 或 references/review-checklist.md 中的规则。

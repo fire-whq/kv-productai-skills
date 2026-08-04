@@ -1,72 +1,72 @@
 ---
 name: kv-app-design
-description: Generate, revise, screenshot, or review high-fidelity mobile APP prototypes for KV/ProductAI consumer apps using mobile screen flows, phone-frame HTML prototypes, device-state interactions, APP design quality gates, and PRD handoff rules. Use when Codex needs to create or incrementally revise APP registration/onboarding, device home, map/live tracking, health dashboard, firmware upgrade, two-way call, bottom-tab, modal, permission, or mobile flows; capture APP prototype screenshots; or prepare APP page and interaction changes for PRD backfill. Do not use for Web admin or SaaS back-office prototypes.
+description: 使用移动页面流程、手机框 HTML 原型、设备状态交互、APP 设计质量门禁和 PRD 交接规则，为 KV/ProductAI 消费者应用生成、修订、截图或审查高保真移动 APP 原型。适用于创建或增量修订 APP 注册/引导、设备首页、地图/实时追踪、健康仪表盘、固件升级、双向通话、底部标签、弹窗、权限或移动流程；截取 APP 原型截图；或为 PRD 回填准备 APP 页面和交互变更。不得用于 Web 管理端或 SaaS 后台原型。
 ---
 
-# KV App Design
+# KV APP 设计
 
-Use this skill for mobile APP prototype generation and review. Keep Web admin prototypes in `kv-web-design`; do not mix the two design systems.
+将此技能用于移动 APP 原型生成和审查。Web 管理端原型请使用 `kv-web-design`；不得混用两套设计系统。
 
-## Workflow
+## 工作流程
 
-1. Classify the requested APP flow: `onboarding`, `auth`, `deviceHome`, `liveMap`, `healthDashboard`, `firmwareUpgrade`, `twoWayCall`, `settings`, `permissionFlow`, `bottomTabs`, or `prototypeReview`.
-2. Read `references/mobile-design-rules.md` before making layout, device-frame, spacing, typography, state, or interaction decisions.
-3. Read `references/app-component-contracts.md` before choosing navigation, bottom tabs, cards, map controls, forms, sheets, modals, toasts, or status chips.
-4. Read `references/app-flow-recipes.md` for the matching flow type and prompt template.
-5. For PRD-linked prototype work, screenshots, requirement annotations, or PRD handoff, read `references/app-prototype-screenshot-handoff.md` and `references/prototype-screenshot-quality.md`.
-6. For review tasks or before delivery, read `references/review-checklist.md`.
-7. Use `../../docs/prototypes/app-design/` only as the canonical implementation example. Do not copy business data, device names, user names, URLs, or one-off labels unless the user asks to preserve them.
-8. For existing-page adjustments, first locate the existing prototype, screenshot, route, or source flow, then make incremental additions on that page instead of rebuilding a separate replacement flow.
-9. Before sharing a local preview URL, verify the target route returns HTTP 200 and that SPA deep links do not return 404.
+1. 将请求的 APP 流程归类为：`onboarding`、`auth`、`deviceHome`、`liveMap`、`healthDashboard`、`firmwareUpgrade`、`twoWayCall`、`settings`、`permissionFlow`、`bottomTabs` 或 `prototypeReview`。
+2. 在作出布局、设备框、间距、排版、状态或交互决策前，阅读 `references/mobile-design-rules.md`。
+3. 在选择导航、底部标签、卡片、地图控件、表单、抽屉、弹窗、提示或状态标签前，阅读 `references/app-component-contracts.md`。
+4. 针对匹配的流程类型和提示词模板，阅读 `references/app-flow-recipes.md`。
+5. 对关联 PRD 的原型工作、截图、需求标注或 PRD 交接，阅读 `references/app-prototype-screenshot-handoff.md` 和 `references/prototype-screenshot-quality.md`。
+6. 对审查任务或交付前检查，阅读 `references/review-checklist.md`。
+7. 仅将 `../../docs/prototypes/app-design/` 用作规范实现示例。除非用户要求保留，否则不要复制业务数据、设备名、用户名、URL 或一次性文案。
+8. 调整既有页面时，先定位既有原型、截图、路由或源流程，再在该页面上做增量补充，不要重建一个独立的替换流程。
+9. 分享本地预览 URL 前，确认目标路由返回 HTTP 200，且 SPA 深层链接不返回 404。
 
-## Default Output Contract
+## 默认输出契约
 
-For generation tasks, produce a runnable APP prototype or project-native mobile UI code and include:
+对于生成任务，提供可运行的 APP 原型或项目原生移动 UI 代码，并包含：
 
-- Screen list and navigation graph.
-- Component mapping.
-- Main interaction flow and fallback paths.
-- Relevant states: loading, empty, error, disabled, validation, permission, offline, timeout, success, failure, and device-specific states.
-- Acceptance notes or verification steps.
-- When PRD handoff is in scope: APP entry path, applicable scope and preconditions, navigation changes, added/changed/deleted page content, input/config fields, list/detail fields when relevant, states, interactions, validation and abnormal rules, system permissions, device-capability dependencies, notification rules, screenshots, and unresolved source-page gaps.
+ - 页面列表和导航图。
+ - 组件映射。
+ - 主要交互流程和兜底路径。
+ - 相关状态：加载、空、错误、禁用、校验、权限、离线、超时、成功、失败及设备特定状态。
+ - 验收说明或验证步骤。
+ - 当范围包含 PRD 交接时：APP 入口路径、适用范围和前置条件、导航变更、新增/修改/删除的页面内容、输入/配置字段、适用时的列表/详情字段、状态、交互、校验和异常规则、系统权限、设备能力依赖、通知规则、截图及未解决的源页面缺口。
 
-For design review tasks, lead with concrete issues. Tie each issue to the affected screen, interaction, or component contract.
+对于设计审查任务，先列出具体问题。将每个问题关联至受影响的页面、交互或组件契约。
 
-## Hard Rules
+## 强制规则
 
-- Build the actual APP experience first: screen stack, navigation, device frame, bottom tabs, forms, map, cards, modals, sheets, feedback, and state branches.
-- When changing an existing APP page, preserve the current route, page structure, and core interaction model; add or modify only the requirement-related content unless the user explicitly asks for a redesign.
-- Treat user-provided screenshots as references for page structure, fields, interaction entry points, and visual consistency only. Do not change the requirement object, feature name, or business scope based on screenshot text alone.
-- Before implementation, turn each supplied reference screenshot into a page-baseline checklist covering structure, entry points, fields, material states, and visual hierarchy; verify the implemented page against it before delivery.
-- Keep requirement, permission, and implementation notes hidden behind blue `?` prototype annotations; do not present them as product-page copy.
-- Default to mobile-first consumer APP UI. Use a phone canvas such as 375x812 or a responsive mobile max width unless the target device is specified.
-- Respect safe areas, status bar/top navigation, bottom tab/action areas, keyboard overlap, and scrollable content.
-- Prefer system font stacks and touch-friendly controls. Primary tap targets should be at least 44x44px.
-- Use clear status feedback for device-dependent features: online/offline, battery, signal, GPS/LBS/Wi-Fi, firmware version, call status, timeout, and retry.
-- Avoid Web admin layouts, desktop sidebars, dense data tables, and back-office filter/table shells.
-- Avoid decorative mockups that hide the actual screen. The first viewport should show the working APP screen or flow entry.
-- Use visual assets or realistic placeholders when the user needs to inspect the screen, but keep them replaceable.
-- For prototype-only work explicitly requested as fast delivery, implement the confirmed screens and interactions directly; retain build and visual checks, but do not add development-process overhead that does not improve prototype review.
-- Do not claim screenshot delivery until every planned capture passes the shared screenshot-quality gate. Preserve user-supplied or user-replaced screenshot assets unless the user asks to replace them.
+- 先构建真实的 APP 体验：页面栈、导航、设备框、底部标签、表单、地图、卡片、弹窗、抽屉、反馈和状态分支。
+- 修改既有 APP 页面时，保留当前路由、页面结构和核心交互模型；除非用户明确要求重新设计，否则只新增或修改需求相关内容。
+- 用户提供的截图仅可作为页面结构、字段、交互入口和视觉一致性的参考。不得仅因截图文本而改变需求对象、功能名称或业务范围。
+- 实现前，将每张提供的参考截图转化为页面基线清单，覆盖结构、入口、字段、重要状态和视觉层级；交付前据此验证实现的页面。
+- 将需求、权限和实现说明隐藏在蓝色 `?` 原型标注后；不要将其作为产品页面文案展示。
+- 默认采用移动优先的消费者 APP UI。除非指定目标设备，否则使用如 375x812 的手机画布或响应式移动最大宽度。
+- 遵守安全区域、状态栏/顶部导航、底部标签/操作区域、键盘遮挡和可滚动内容的约束。
+- 优先使用系统字体栈和适合触控的控件。主要点击目标至少应为 44x44px。
+- 对设备依赖功能提供清晰状态反馈：在线/离线、电量、信号、GPS/LBS/Wi-Fi、固件版本、通话状态、超时和重试。
+- 避免 Web 管理端布局、桌面侧栏、密集数据表格和后台筛选/表格外壳。
+- 避免遮蔽真实页面的装饰性样机。首屏应展示可工作的 APP 页面或流程入口。
+- 当用户需要检查页面时，使用视觉资源或真实感占位内容，但须保持可替换。
+- 对明确要求快速交付的仅原型工作，直接实现已确认的页面和交互；保留构建和视觉检查，但不要增加无助于原型审查的研发流程负担。
+- 在每张计划截图通过共用截图质量门禁前，不得宣称已交付截图。除非用户要求替换，否则保留用户提供或用户替换的截图资源。
 
-## Resource Guide
+## 资源说明
 
-- `references/mobile-design-rules.md`: visual, layout, touch, safe-area, copy, and state rules for APP prototypes.
-- `references/app-component-contracts.md`: mobile component contracts for navigation, bottom tabs, cards, maps, forms, sheets, modals, status chips, and feedback.
-- `references/app-flow-recipes.md`: concise routing guide for common APP flows and reusable prompt templates.
-- `references/app-prototype-screenshot-handoff.md`: APP screenshot scope, annotation, page inventory, and unified PRD backfill contract.
-- `references/prototype-screenshot-quality.md`: APP capture gate, full-page handling, inspection checklist, and PRD placement rules.
-- `references/review-checklist.md`: delivery and review gate.
-- `assets/prompts/`: copy-ready prompt templates for common APP prototypes.
-- `../../docs/prototypes/app-design/`: canonical APP/H5 prototype source directory.
-- `scripts/validate_app_html.py`: lightweight validation for single-file HTML APP prototypes.
+- `references/mobile-design-rules.md`：APP 原型的视觉、布局、触控、安全区域、文案和状态规则。
+- `references/app-component-contracts.md`：导航、底部标签、卡片、地图、表单、抽屉、弹窗、状态标签和反馈的移动组件契约。
+- `references/app-flow-recipes.md`：常见 APP 流程的简要路由指南和可复用提示词模板。
+- `references/app-prototype-screenshot-handoff.md`：APP 截图范围、标注、页面清单和统一的 PRD 回填契约。
+- `references/prototype-screenshot-quality.md`：APP 截图门禁、整页处理、检查清单和 PRD 放置规则。
+- `references/review-checklist.md`：交付和审查门禁。
+- `assets/prompts/`：常见 APP 原型可直接复制的提示词模板。
+- `../../docs/prototypes/app-design/`：规范 APP/H5 原型源目录。
+- `scripts/validate_app_html.py`：单文件 HTML APP 原型的轻量校验工具。
 
-## Validation
+## 校验
 
-When delivering a single-file HTML APP prototype, run:
+交付单文件 HTML APP 原型时，运行：
 
 ```bash
 python3 scripts/validate_app_html.py path/to/prototype.html
 ```
 
-For React/Vite or project-native output, run the project's existing build or tests when available, then use `references/review-checklist.md` for manual UI gate checks.
+对于 React/Vite 或项目原生输出，在可用时运行项目已有构建或测试，然后依据 `references/review-checklist.md` 进行人工 UI 门禁检查。

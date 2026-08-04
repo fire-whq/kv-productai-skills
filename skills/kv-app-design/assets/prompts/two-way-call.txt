@@ -1,19 +1,19 @@
-Use $kv-app-design to generate a high-fidelity mobile APP two-way call prototype.
+使用 $kv-app-design 生成高保真移动 APP 双向通话原型。
 
-Flow type: twoWayCall
-Business goal: {one measurable sentence}
-Device fields: {device name, avatar, online status, call capability}
+流程类型：twoWayCall
+业务目标：{一句可衡量的描述}
+设备字段：{device name, avatar, online status, call capability}
 
-Screens:
-- Device entry/action state.
-- Incoming call full-screen modal.
-- Outgoing/ringing screen if needed.
-- In-call screen.
-- Missed/rejected/timeout/ended feedback.
+页面：
+- 设备入口/操作状态。
+- 来电全屏弹窗。
+- 需要时提供呼出/响铃页面。
+- 通话中页面。
+- 未接听/已拒绝/超时/结束反馈。
 
-States:
-- Incoming ringing, accept, reject, outgoing dialing, connected, speaker on/off, mute on/off, minimized, device offline, timeout, call ended.
+状态：
+- 来电响铃、接听、拒绝、呼出拨号中、已接通、扬声器开/关、静音开/关、最小化、设备离线、超时、通话结束。
 
-Output:
-- Runnable HTML or project-native mobile UI code.
-- Call state machine, controls, feedback, and acceptance criteria.
+输出：
+- 可运行的 HTML 或项目原生移动 UI 代码。
+- 通话状态机、控件、反馈和验收标准。

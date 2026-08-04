@@ -1,74 +1,74 @@
-# Page Recipes
+# 页面配方
 
-Use this reference after reading `design-rules.md` and `component-contracts.md`.
+阅读 `design-rules.md` 和 `component-contracts.md` 后使用本参考。
 
-## Selection Guide
+## 选择指南
 
-| User Need | Page Type | Required Assets |
+| 用户需求 | 页面类型 | 所需资产 |
 | --- | --- | --- |
-| Search, table, batch actions, pagination | `list` | `assets/prompts/list-table.txt` |
-| Create or edit many fields | `form` | `assets/prompts/form-long.txt` |
-| Read-only object facts with related records | `detail` | Use `Descriptions`, table, timeline patterns |
-| Metrics, trends, drill-down | `dashboard` | `assets/prompts/dashboard.txt` |
-| Create/edit in modal, confirm destructive actions, import state machine | `dialogFlow` | `assets/prompts/dialog-flow.txt` |
-| Customer/device/map three-column console | `mapConsole` | `assets/prompts/map-console.txt` |
-| Login or auth screen for admin system | `auth` | Use `design-rules.md` login recipe |
-| Review an existing prototype | `prototypeReview` | `references/review-checklist.md` |
+| 搜索、表格、批量操作、分页 | `list` | `assets/prompts/list-table.txt` |
+| 创建或编辑大量字段 | `form` | `assets/prompts/form-long.txt` |
+| 含关联记录的只读对象信息 | `detail` | 使用 `Descriptions`、表格、时间线模式 |
+| 指标、趋势、下钻 | `dashboard` | `assets/prompts/dashboard.txt` |
+| 在模态框中创建/编辑、确认破坏性操作、导入状态机 | `dialogFlow` | `assets/prompts/dialog-flow.txt` |
+| 客户/设备/地图三栏控制台 | `mapConsole` | `assets/prompts/map-console.txt` |
+| 管理后台登录或认证页面 | `auth` | 使用 `design-rules.md` 的登录页面配方 |
+| 审查已有原型 | `prototypeReview` | `references/review-checklist.md` |
 
-## Standard List Page
+## 标准列表页面
 
-Use a light admin shell with sidebar, topbar, breadcrumb, separate filter card, separate table card, toolbar, table, and pagination.
+使用浅色管理后台框架，包含侧栏、顶栏、面包屑、独立筛选卡片、独立表格卡片、工具栏、表格和分页。
 
-Requirements:
+要求：
 
-- Sidebar expanded width `240px`; topbar `60px`.
-- Page background `#F6F8FC`.
-- Filter and table are two separate white cards with a `16px` gap.
-- Filter fields use embedded labels. Query and reset buttons follow the final filter item.
-- Table includes loading, empty, error, normal data, row actions, and pagination.
-- Only one primary action in one operation area.
+- 侧栏展开宽度为 `240px`；顶栏为 `60px`。
+- 页面背景为 `#F6F8FC`。
+- 筛选和表格是两张独立白色卡片，间距为 `16px`。
+- 筛选字段使用内嵌标签。查询和重置按钮紧跟最后一个筛选项。
+- 表格应包含加载中、空状态、错误、正常数据、行操作和分页。
+- 每个操作区只有一个主要操作。
 
-## Long Form Page
+## 长表单页面
 
-Use sectioned form groups and sticky bottom actions.
+使用分区表单组和固定底部操作。
 
-Requirements:
+要求：
 
-- Group related fields into meaningful sections.
-- Show required, format, length, and submit failure states when relevant.
-- Keep submit/cancel reachable through a fixed action area.
-- Use validation text near the failing field and provide submit-level recovery when needed.
+- 将关联字段归入有意义的分区。
+- 相关时展示必填、格式、长度和提交失败状态。
+- 通过固定操作区确保可随时执行提交/取消。
+- 在失败字段附近展示校验文字，并在需要时提供提交层级的恢复操作。
 
-## Dialog Flow
+## 弹窗流程
 
-Use dialogs for contained forms, irreversible actions, and import workflows.
+对内嵌表单、不可逆操作和导入流程使用弹窗。
 
-Requirements:
+要求：
 
-- Include title, content, close icon, secondary cancel, primary confirm, and loading state.
-- Destructive actions use confirmation language that names the consequence.
-- Import flows cover selecting file, uploading, success, failure, and retry or continue actions.
+- 包含标题、内容、关闭图标、次要取消操作、主要确认操作和加载状态。
+- 破坏性操作使用明确后果的确认文案。
+- 导入流程覆盖选择文件、上传、成功、失败、重试或继续操作。
 
-## Dashboard
+## 仪表盘
 
-Use KPI cards, filters, charts, and supporting tables as separate sections.
+将 KPI 卡片、筛选、图表和辅助表格组织为独立分区。
 
-Requirements:
+要求：
 
-- Each metric names the unit, period, and trend or comparison when available.
-- Charts include empty and failed states.
-- Clickable metrics disclose their drill-down target.
+- 每项指标都标明单位、周期以及可用时的趋势或比较项。
+- 图表应包含空状态和失败状态。
+- 可点击指标应明确其下钻目标。
 
-## Map Console
+## 地图控制台
 
-Use the three-column console only for operational map control pages.
+三栏控制台仅用于运营地图控制页面。
 
-Requirements:
+要求：
 
-- Layout: customer list `260px`, device list `360px`, map `auto`.
-- Include selected-device highlight, point bubble, loading, no-device, and query-failed states.
-- Do not reuse the map-console layout for historical track pages; track pages use a filter/map/detail-table structure.
+- 布局：客户列表 `260px`、设备列表 `360px`、地图 `auto`。
+- 包含选中设备高亮、点位气泡、加载中、无设备和查询失败状态。
+- 不要将地图控制台布局复用于历史轨迹页面；轨迹页面使用筛选/地图/详情表格结构。
 
-## Review Tasks
+## 审查任务
 
-Lead with issues, not praise. Check token use, shell structure, state coverage, component semantics, accessibility, and interaction recovery.
+以问题开头，不要以赞赏开头。检查 Token 使用、页面框架结构、状态覆盖、组件语义、无障碍和交互恢复。

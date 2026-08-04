@@ -1,63 +1,63 @@
-# Mobile APP Design Rules
+# 移动 APP 设计规则
 
-Use these rules for KV/ProductAI APP prototypes. They are intentionally separate from Web admin rules.
+将这些规则用于 KV/ProductAI APP 原型。它们有意与 Web 管理端规则分离。
 
-## Screen And Device Canvas
+## 页面和设备画布
 
-- Default canvas: 375x812 for iPhone-style prototypes when no target is specified.
-- Use a responsive mobile max width for browser previews: `max-width: 430px; min-height: 100vh`.
-- Include a device frame only when useful for stakeholder review. Do not let the frame hide content or interactions.
-- Respect safe areas: top navigation/status area, bottom tab/action area, keyboard overlap, and scrollable content.
-- Keep the first viewport focused on the actual APP screen, not a marketing wrapper.
+- 未指定目标时，iPhone 风格原型默认画布为 375x812。
+- 浏览器预览使用响应式移动最大宽度：`max-width: 430px; min-height: 100vh`。
+- 仅在有助于干系人审查时加入设备框。不得让设备框遮挡内容或交互。
+- 遵守安全区域：顶部导航/状态区、底部标签/操作区、键盘遮挡和可滚动内容。
+- 首屏聚焦真实 APP 页面，不使用营销包装层。
 
-## Navigation
+## 导航
 
-- Use page-stack navigation for flows: back, next, success, failure, retry, timeout.
-- Use bottom tabs for primary APP areas only. Keep labels short and icons consistent.
-- Use modal sheets for contained choices, confirmation, uploads, permissions, and device status prompts.
-- Keep back behavior explicit: close modal, return previous screen, minimize call, or keep ongoing task.
+- 对流程使用页面栈导航：返回、下一步、成功、失败、重试、超时。
+- 底部标签仅用于 APP 主区域。标签简短，图标保持一致。
+- 对局部选择、确认、上传、权限和设备状态提示使用弹窗抽屉。
+- 返回行为应明确：关闭弹窗、返回上一页、最小化通话或保持进行中的任务。
 
-## Visual System
+## 视觉系统
 
-- Use system fonts: `-apple-system`, BlinkMacSystemFont, `Segoe UI`, `PingFang SC`, `SF Pro`, `Noto Sans SC`, sans-serif.
-- Use 4px spacing rhythm with common mobile steps: 4, 8, 12, 16, 20, 24, 32.
-- Use card radius around 16-24px for consumer APP cards; controls commonly use 12-28px depending on shape.
-- Primary actions should be visually clear and reachable near the bottom when the task is linear.
-- Avoid tiny text: body 14-17px, title 17-28px, captions 11-13px.
-- Avoid emoji as production icons unless the prototype is explicitly playful or the source screen already uses it as placeholder. Prefer SVG or icon-font style placeholders.
+- 使用系统字体：`-apple-system`、BlinkMacSystemFont、`Segoe UI`、`PingFang SC`、`SF Pro`、`Noto Sans SC`、sans-serif。
+- 使用 4px 间距节奏，常见移动端步长为：4、8、12、16、20、24、32。
+- 消费者 APP 卡片圆角使用约 16-24px；控件通常按形状使用 12-28px。
+- 在线性任务中，主要操作应清晰可见且便于在底部触达。
+- 避免过小文字：正文 14-17px、标题 17-28px、说明文字 11-13px。
+- 除非原型明确为趣味风格，或源页面已将其作为占位内容，否则不要把 emoji 用作生产图标。优先使用 SVG 或图标字体风格的占位内容。
 
-## Touch And Accessibility
+## 触控和无障碍
 
-- Tap targets should be at least 44x44px.
-- Do not place destructive and primary actions too close without visual separation.
-- Ensure text contrast is readable on map, image, or translucent surfaces.
-- Icon-only controls need accessible labels or visible labels in code comments/prototype notes.
-- State changes should be perceivable through text, not color alone.
+- 点击目标至少应为 44x44px。
+- 未经视觉分隔，不要将危险操作和主要操作放得过近。
+- 确保地图、图片或半透明表面上的文字对比度可读。
+- 仅图标控件需要无障碍标签，或在代码注释/原型说明中提供可见标签。
+- 状态变化应可通过文字感知，不能只依赖颜色。
 
-## Mobile State Coverage
+## 移动状态覆盖
 
-Include relevant states for every generated flow:
+每个生成的流程均包含相关状态：
 
-- Loading and skeleton.
-- Empty/no device/no data.
-- Error and retry.
-- Disabled or unavailable action.
-- Permission denied or permission pending.
-- Offline device, low battery, weak signal, GPS/LBS/Wi-Fi positioning state.
-- Timeout for calls, uploads, firmware checks, and network requests.
-- Success and failure recovery.
+- 加载和骨架屏。
+- 空/无设备/无数据。
+- 错误和重试。
+- 禁用或不可用操作。
+- 权限被拒绝或待授权。
+- 设备离线、低电量、信号弱、GPS/LBS/Wi-Fi 定位状态。
+- 通话、上传、固件检查和网络请求的超时。
+- 成功和失败恢复。
 
-## Device And IoT Interaction Rules
+## 设备和 IoT 交互规则
 
-- Device actions must show preconditions: online, battery level, firmware version, subscription/package state, network status, and permissions.
-- Firmware upgrade flows must show available update, no update, precheck, upgrading, success, failure, retry, and "do not close device/app" warnings when relevant.
-- Two-way call flows must show incoming, outgoing, ringing, connected, muted, speaker, minimized, rejected, missed, timeout, and ended states when relevant.
-- Live map flows must show current location, last update time, battery, network, positioning mode, selected marker, map controls, and stale location warning when relevant.
+- 设备操作必须展示前置条件：在线状态、电量、固件版本、订阅/套餐状态、网络状态和权限。
+- 固件升级流程必须展示有可用更新、无更新、前置检查、升级中、成功、失败、重试，以及适用时的“不要关闭设备/app”警告。
+- 双向通话流程在适用时必须展示来电、呼出、响铃、已接通、静音、扬声器、最小化、被拒绝、未接听、超时和结束状态。
+- 实时地图流程在适用时必须展示当前位置、最后更新时间、电量、网络、定位模式、选中标记点、地图控件和定位过期警告。
 
-## Copy Rules
+## 文案规则
 
-- Button labels should be action verbs, not vague "OK" when the consequence matters.
-- Error text should explain the issue and the next step.
-- Empty state text should explain why it is empty and what to do next.
-- Permission prompts should name why the permission is needed.
-- Keep mobile copy short; put details in secondary text or sheets.
+- 按钮标签应使用操作动词；结果重要时不要使用含义模糊的“OK”。
+- 错误文本应说明问题和下一步操作。
+- 空状态文本应说明为空的原因和下一步操作。
+- 权限提示应说明需要该权限的原因。
+- 移动端文案保持简短；详情放在次级文字或抽屉中。

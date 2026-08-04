@@ -1,22 +1,21 @@
-# Install For Codex
+# 安装到 Codex
 
-Codex discovers skills from `~/.codex/skills`.
+Codex 从 `~/.codex/skills` 发现技能。
 
-From this repository:
+在本仓库中运行：
 
 ```bash
 python3 scripts/sync_to_codex.py --apply
 ```
 
-Before applying, preview the changes:
+执行前，先预览变更：
 
 ```bash
 python3 scripts/sync_to_codex.py
 ```
 
-After installation, verify the mirror:
+安装后，校验镜像：
 
 ```bash
 python3 scripts/compare_mirrors.py
 ```
-

@@ -1,8 +1,8 @@
-# Output Template
+# 输出模板
 
-Use this template for JimiLife device capability analysis pages. Adapt titles and columns when the device or user request requires it.
+本模板用于 JimiLife 设备能力分析页面。可根据设备特征或用户请求调整标题与表格列。
 
-## Frontmatter
+## 前置元数据
 
 ```yaml
 ---
@@ -24,7 +24,7 @@ content_checksum: ""
 ---
 ```
 
-## Sections
+## 正文结构
 
 ### 1. 资料范围
 
@@ -34,12 +34,12 @@ content_checksum: ""
 
 ### 2. 设备定位结论
 
-Write a short product conclusion:
+写出简短的产品结论：
 
-- What the device is.
-- Which scenarios it serves.
-- What it is not.
-- Which APP terms should or should not be used.
+- 设备是什么。
+- 服务哪些场景。
+- 设备不是什么。
+- 应使用或避免使用哪些 APP 术语。
 
 ### 3. 设备功能特性
 
@@ -60,11 +60,11 @@ Write a short product conclusion:
 | P1 |  |  |  |  |
 | P2 |  |  |  |  |
 
-Priority guidance:
+优先级说明：
 
-- P0: core user value and minimum launch capability.
-- P1: important optimization or configurable behavior.
-- P2: admin, service, advanced, or later-phase capability.
+- P0：核心用户价值与最低发布能力。
+- P1：重要优化或可配置行为。
+- P2：管理端、服务端、高级或后续阶段能力。
 
 ### 5. 告警类型整理
 
@@ -74,7 +74,7 @@ Priority guidance:
 
 ### 6. 设备指令设置整理
 
-Break long command lists into groups:
+将较长的指令列表按以下类别拆分：
 
 - 通用查询指令
 - 基础设置指令
@@ -82,7 +82,7 @@ Break long command lists into groups:
 - 安全与权限指令
 - 告警设置指令
 
-Use this table for each group:
+每个类别使用下列表格：
 
 | 设置项 | 指令 | 中文说明 | 推荐开放范围 / C 端建议 |
 | --- | --- | --- | --- |
@@ -101,13 +101,13 @@ Use this table for each group:
 
 ### 8. 产品落地建议
 
-Use numbered short recommendations. Cover:
+使用编号列出简短建议，覆盖以下内容：
 
-- First-launch scope.
-- C-end versus admin/service split.
-- Naming and icon/button language.
-- Risky commands and second-confirmation behavior.
-- Product function configuration or sharing-permission implications.
+- 首次发布范围。
+- C 端与管理端/服务端的职责划分。
+- 命名、图标和按钮文案。
+- 高风险指令及二次确认行为。
+- 产品功能配置或共享权限的影响。
 
 ### 9. 待确认问题
 

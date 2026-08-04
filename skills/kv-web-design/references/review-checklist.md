@@ -1,53 +1,53 @@
-# Review Checklist
+# 审查检查清单
 
-Use this before delivery or when reviewing an existing Web admin prototype.
+交付前或审查已有 Web 管理后台原型时使用本清单。
 
-## Structural Gate
+## 结构门禁
 
-- `head`, `body`, and `main` or project-native equivalent exist.
-- Shell matches admin context: sidebar/topbar/content for full pages.
-- Page type is recognizable from the first viewport.
-- Filters, toolbar, table/form/detail/dialog, and status areas are separate and scannable.
-- Existing-page changes preserve the source route, page structure, and interaction model unless a redesign was explicitly requested.
-- User screenshots are treated as structure, field, style, and interaction references only; screenshot text does not change the confirmed requirement object or scope.
+- 存在 `head`、`body` 和 `main` 或项目原生等价结构。
+- 页面框架符合管理后台语境：完整页面包含侧栏/顶栏/内容区。
+- 首屏即可识别页面类型。
+- 筛选、工具栏、表格/表单/详情/弹窗和状态区域彼此独立，便于扫读。
+- 除非明确要求重设计，已有页面的变更须保留原路由、页面结构和交互模型。
+- 用户截图只作为结构、字段、样式和交互参考；截图文字不得改变已确认需求对象或范围。
 
-## Visual Gate
+## 视觉门禁
 
-- Light theme by default.
-- Page background, container background, and table/form regions have visible hierarchy.
-- Spacing uses the 4/8/12/16/24 scale.
-- Colors map to semantic tokens instead of random one-off values.
-- Sidebar is light when following the admin shell.
-- Cards are purposeful containers, not decorative page sections.
+- 默认使用浅色主题。
+- 页面背景、容器背景以及表格/表单区域具有可见层级。
+- 间距使用 4/8/12/16/24 刻度。
+- 颜色映射到语义 Token，而非随机的一次性值。
+- 遵循管理后台框架时，侧栏使用浅色。
+- 卡片应是有明确用途的容器，而非装饰性页面分区。
 
-## Component Gate
+## 组件门禁
 
-- List pages include filter, toolbar, table, pagination, row actions, loading, empty, and error states.
-- Forms include required and invalid states, submit loading, success, failure, and cancel path.
-- Dialogs include title, close icon, cancel, confirm, loading, and recovery.
-- Destructive actions use a confirmation surface.
-- Dashboards name metric units, period, trend, and drill-down target when clickable.
+- 列表页面包含筛选、工具栏、表格、分页、行操作、加载中、空状态和错误状态。
+- 表单包含必填和无效状态、提交中、成功、失败和取消路径。
+- 弹窗包含标题、关闭图标、取消、确认、加载中和恢复操作。
+- 破坏性操作使用确认界面。
+- 仪表盘在指标可点击时标明指标单位、周期、趋势和下钻目标。
 
-## Interaction Gate
+## 交互门禁
 
-- Exactly one primary action per operation area.
-- Query/reset controls are adjacent to filters.
-- Submit actions prevent duplicate clicks.
-- Failure states explain the problem and the next action.
-- Permission limits are visible when the workflow depends on role or authorization.
+- 每个操作区恰有一个主要操作。
+- 查询/重置控件紧邻筛选项。
+- 提交操作可防止重复点击。
+- 失败状态说明问题和下一步操作。
+- 当流程依赖角色或授权时，权限限制应可见。
 
-## Accessibility Gate
+## 无障碍门禁
 
-- Primary controls are keyboard reachable.
-- Focus state is visible.
-- Buttons use button semantics or project-native equivalents.
-- Icon-only controls have accessible labels.
-- Text contrast is readable on the chosen background.
+- 主要控件可通过键盘访问。
+- 焦点状态可见。
+- 按钮使用 button 语义或项目原生等价语义。
+- 仅图标控件具有无障碍标签。
+- 所选背景上的文本对比度可读。
 
-## Delivery Gate
+## 交付门禁
 
-- Single-file HTML prototypes pass `scripts/validate_admin_html.py`.
-- Project-native prototypes pass the project build or the narrowest available test.
-- Delivery notes mention component mappings, state branches, and any intentional deviations from the references.
-- PRD-linked delivery contains only added, modified, or deleted items grouped for direct merge into the PRD's existing tables.
-- Requirement, permission, and implementation notes are collapsed behind blue `?` markers in default screenshots.
+- 单文件 HTML 原型通过 `scripts/validate_admin_html.py`。
+- 项目原生原型通过项目构建或范围最小的可用测试。
+- 交付说明提及组件映射、状态分支和相对参考的有意偏离。
+- 关联 PRD 的交付仅包含新增、修改或删除的项目，并按分组直接合并到 PRD 现有表格中。
+- 默认截图中，需求、权限和实现说明均收起在蓝色 `?` 标记后。

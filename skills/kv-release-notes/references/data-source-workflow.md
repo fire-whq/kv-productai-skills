@@ -1,49 +1,49 @@
-# Data Source Workflow
+# 数据来源流程
 
-## Inputs
+## 输入项
 
-Required:
+必填：
 
-- Version number, normalized to `V<major>.<minor>.<patch>`.
-- Product name or enough evidence to infer the product from Wiki/TAPD.
+- 版本号，规范为 `V<major>.<minor>.<patch>`。
+- 产品名称，或足以从 Wiki/TAPD 推断产品的证据。
 
-Optional:
+可选：
 
-- Output path.
-- Release date.
-- SaaS, APP, Web, device firmware, platform, or other product surface status.
-- APP build numbers and download links.
-- TAPD workspace id if `TAPD_WORKSPACE_IDS` is not available.
-- Target customer, customer type, sales scenario, region, device category, or channel audience.
+- 输出路径。
+- 发布日期。
+- SaaS、APP、Web、设备固件、平台或其他产品面的状态。
+- APP 构建版本号和下载链接。
+- `TAPD_WORKSPACE_IDS` 不可用时的 TAPD 工作区 ID。
+- 目标客户、客户类型、销售场景、地区、设备类别或渠道受众。
 
-## Product Context
+## 产品背景
 
-Identify the product before drafting. Prefer explicit user input such as "JimiLife V2.9.6" or "Beloved V1.2.0". If absent, infer from:
+起草前识别产品。优先使用用户明确提供的信息，例如“JimiLife V2.9.6”或“Beloved V1.2.0”。如未提供，则从以下内容推断：
 
-- TAPD iteration title/name;
-- version page title and aliases;
-- requirement tags, product fields, or linked Wiki pages;
-- APP/download links, device category, customer/project markers, or source documents.
+- TAPD 迭代标题／名称；
+- 版本页面标题和别名；
+- 需求标签、产品字段或关联的 Wiki 页面；
+- APP／下载链接、设备类别、客户／项目标记或来源文档。
 
-Use the inferred product in the document title and status labels. If the product remains unclear, use `<product>` or `TBD` rather than hardcoding JimiLife.
+在文档标题和状态标签中使用推断的产品名称。若产品仍不明确，使用 `<product>` 或 `TBD`，不要硬编码为 JimiLife。
 
-For this ProductAI repo, the current local Wiki tooling lives in `skills/kv-llm-wiki/`. Use it as the default implementation when it contains the target product's Wiki/TAPD data. For another product with a different Wiki workflow, use that product's equivalent Wiki skill or scripts and keep the same Wiki-first, TAPD-completeness-check process.
+在本 ProductAI 仓库中，当前本地 Wiki 工具位于 `skills/kv-llm-wiki/`。当其包含目标产品的 Wiki/TAPD 数据时，将其作为默认实现。其他产品如有不同的 Wiki 流程，应使用该产品对应的 Wiki 技能或脚本，并保持 Wiki 优先、TAPD 完整性检查的流程。
 
-## Target Customer Context
+## 目标客户背景
 
-Before drafting, identify the intended reader and customer context. Prefer explicit user input. If user input is absent, infer only from evidence in Wiki/TAPD:
+起草前识别预期读者和客户背景。优先使用用户明确提供的信息。若用户未提供，仅可根据 Wiki/TAPD 中的证据推断：
 
-- product or APP line, for example JimiLife, LocPulse, Beloved, SaaS/PaaS, or another product named by the user;
-- region or node: domestic, overseas, China node, overseas node;
-- device category: pet tracker, asset tracker, tag, IPC, ring, bracelet, vehicle device, platform-only feature;
-- customer or project marker in requirement title, labels, documents, comments, or original TAPD fields;
-- whether the change is for sales enablement, customer delivery, internal operations, or hidden testing.
+- 产品或 APP 线，例如 JimiLife、LocPulse、Beloved、SaaS/PaaS，或用户指定的其他产品；
+- 地区或节点：国内、海外、中国节点、海外节点；
+- 设备类别：宠物定位器、资产定位器、标签、IPC、戒指、手环、车载设备、仅平台功能；
+- 需求标题、标签、文档、评论或原始 TAPD 字段中的客户或项目标记；
+- 变更是否用于销售赋能、客户交付、内部运营或隐藏测试。
 
-Do not invent customer names, regions, device compatibility, or commercial commitments. When the target is unclear, keep wording broad and note the applicable product surface in the item text. Do not add a separate `目标客户/读者` field to the release note.
+不要虚构客户名称、地区、设备兼容性或商业承诺。目标不明确时，使用宽泛表述，并在条目文字中说明适用的产品面。不要在版本说明中新增独立的 `目标客户/读者` 字段。
 
-## Wiki First
+## Wiki 优先
 
-Search version pages first:
+先检索版本页面：
 
 ```bash
 python3 skills/kv-llm-wiki/scripts/search_wiki.py \
@@ -54,7 +54,7 @@ python3 skills/kv-llm-wiki/scripts/search_wiki.py \
   --json
 ```
 
-Read the best candidate:
+读取最匹配的候选项：
 
 ```bash
 python3 skills/kv-llm-wiki/scripts/read_wiki.py \
@@ -62,11 +62,11 @@ python3 skills/kv-llm-wiki/scripts/read_wiki.py \
   --id tapd-iteration-<id>
 ```
 
-Then read all linked `related_ids` and inline `[[wiki-id]]` requirement references. Use the full requirement/PRD body, comments, documents, screenshots, and original TAPD fields preserved by the Wiki importer.
+然后读取所有关联的 `related_ids` 和内嵌 `[[wiki-id]]` 需求引用。使用 Wiki 导入器保留的完整需求／PRD 正文、评论、文档、截图和原始 TAPD 字段。
 
-## TAPD Completeness Check
+## TAPD 完整性检查
 
-When the version page contains a TAPD iteration id, run:
+当版本页面包含 TAPD 迭代 ID 时，运行：
 
 ```bash
 python3 skills/kv-llm-wiki/scripts/import_tapd.py \
@@ -80,31 +80,31 @@ python3 skills/kv-llm-wiki/scripts/import_tapd.py \
   --dry-run
 ```
 
-Interpret output:
+解释输出：
 
-- `noop` for the version and all related stories: Wiki is complete enough to draft.
-- `create` or `update`: refresh Wiki with the same command without `--dry-run`, then validate.
-- suspiciously low `stories=0`: the iteration id is wrong, the version is a container without linked stories, or TAPD access/filtering failed. Stop and resolve before drafting.
+- 版本及所有关联故事均为 `noop`：Wiki 已足以用于起草。
+- `create` 或 `update`：使用相同命令但不带 `--dry-run` 刷新 Wiki，然后校验。
+- `stories=0` 异常偏低：迭代 ID 错误、版本是没有关联故事的容器，或 TAPD 访问／筛选失败。起草前停止并解决问题。
 
-After a real import:
+实际导入后：
 
 ```bash
 python3 skills/kv-llm-wiki/scripts/validate_wiki.py --wiki-root ./docs/llm-wiki
 ```
 
-If Python cache writes fail in this environment, rerun with:
+若此环境中 Python 缓存写入失败，使用以下命令重试：
 
 ```bash
 PYTHONPYCACHEPREFIX=/tmp/productai-pycache python3 skills/kv-llm-wiki/scripts/validate_wiki.py --wiki-root ./docs/llm-wiki
 ```
 
-## Production Defects And Defect-To-Requirement Items
+## 生产缺陷和缺陷转需求条目
 
-Always supplement the release note with bug-fix evidence after the version requirements are known.
+确认版本需求后，始终用缺陷修复证据补充版本说明。
 
-### Query TAPD production-stage defects
+### 查询 TAPD 生产阶段缺陷
 
-Use the same TAPD workspace and iteration id as the version:
+使用与版本相同的 TAPD 工作区和迭代 ID：
 
 ```bash
 tapd-cli bug list \
@@ -115,9 +115,9 @@ tapd-cli bug list \
   order=modified desc
 ```
 
-Paginate until a page returns fewer than 200 records. Do not restrict `fields` on the first pass; custom fields may contain the human-facing "缺陷发现阶段" value.
+持续翻页，直到单页返回记录少于 200 条。首次查询不要限制 `fields`；自定义字段可能包含面向用户的“缺陷发现阶段”值。
 
-Keep a defect when its discovery phase/found phase is `生产`. The field name may vary by TAPD workspace or CLI output. Inspect the raw record and accept values from fields whose key or label clearly means one of:
+当缺陷的发现阶段／发现环节为 `生产` 时保留该缺陷。字段名可能因 TAPD 工作区或 CLI 输出而不同。检查原始记录，并接受键或标签明确表示以下含义之一的字段值：
 
 - `缺陷发现阶段`
 - `发现阶段`
@@ -125,46 +125,46 @@ Keep a defect when its discovery phase/found phase is `生产`. The field name m
 - `found_phase`
 - `detect_phase`
 - `discovered_phase`
-- a `custom_field_*` value whose displayed value is `生产`
+- 显示值为 `生产` 的 `custom_field_*` 值
 
-If the phase field is missing from all returned records, keep the defect-query result in the internal validation notes and mark the bug rows as blocked for phase verification rather than guessing.
+若所有返回记录均缺少阶段字段，将缺陷查询结果保留在内部校验记录中，并将缺陷行标记为“阶段待校验”，而非猜测。
 
-Exclude rejected defects or defect-to-requirement stories from the release note. Treat TAPD states such as `rejected`, `已驳回`, `duplicated`, or `intentional design` as not customer-facing fixes unless the user explicitly asks to include them.
+从版本说明中排除已驳回的缺陷或缺陷转需求故事。除非用户明确要求纳入，否则将 `rejected`、`已驳回`、`duplicated` 或 `intentional design` 等 TAPD 状态视为非面向客户的修复。
 
-For each kept defect, capture:
+对每个保留的缺陷，记录：
 
-- TAPD bug id;
-- title;
-- status or `v_status`;
-- severity and priority when present;
-- resolution when present;
-- owner/current owner;
-- source URL if available;
-- the exact field/value proving `缺陷发现阶段=生产`.
+- TAPD 缺陷 ID；
+- 标题；
+- 状态或 `v_status`；
+- 可用时的严重程度和优先级；
+- 可用时的解决方案；
+- 负责人／当前负责人；
+- 可用时的来源 URL；
+- 证明 `缺陷发现阶段=生产` 的准确字段／值。
 
-Keep requirement IDs, story IDs, bug IDs, and wiki IDs for internal traceability only. Do not show them in feature requirement headings or bug-fix table rows in the generated Markdown.
+需求 ID、故事 ID、缺陷 ID 和 Wiki ID 仅用于内部可追溯性。不要在生成的 Markdown 中将其展示在功能需求标题或缺陷修复表格行内。
 
-### Detect defect-to-requirement items
+### 识别缺陷转需求条目
 
-Treat a version requirement as `BUG&问题修复` when either condition is true:
+符合以下任一条件时，将版本需求归为 `BUG&问题修复`：
 
-- TAPD story raw field `bug_id` is non-empty and not `0` or `null`;
-- the title contains `Bug转需求` or `缺陷转需求`.
+- TAPD 故事原始字段 `bug_id` 非空且不为 `0` 或 `null`；
+- 标题包含 `Bug转需求` 或 `缺陷转需求`。
 
-For defect-to-requirement rows, include both the requirement story id and the source `bug_id` when available. If the linked source defect is also returned by the production-defect query, merge them into one bug-fix row instead of duplicating.
+对缺陷转需求行，在可用时同时保留需求故事 ID 和来源 `bug_id`。若关联的来源缺陷也由生产缺陷查询返回，将其合并为一条缺陷修复行，不要重复。
 
-### Output placement
+### 输出位置
 
-Production-stage defects and defect-to-requirement items belong in the `BUG&问题修复` section, even when their TAPD work item is stored as a requirement page in Wiki. Do not place them under APP/SaaS feature requirements unless the same work item also contains a clearly independent feature launch.
+生产阶段缺陷和缺陷转需求条目应归入 `BUG&问题修复` 章节，即使其 TAPD 工作项在 Wiki 中被保存为需求页面。除非同一工作项还包含明确独立的功能发布，否则不要将它们置于 APP/SaaS 功能需求下。
 
-The generated bug-fix table must use only `序号 | 问题 | 状态`. Do not include source IDs in the table. Keep TAPD bug IDs and story IDs internally for traceability and mention them only in the agent's final chat summary if useful.
+生成的缺陷修复表格只能使用 `序号 | 问题 | 状态`。不要在表格中包含来源 ID。TAPD 缺陷 ID 和故事 ID 仅在内部用于追溯；如有必要，只在智能体最终聊天摘要中提及。
 
-## Missing Version In Wiki
+## Wiki 中缺少版本
 
-If Wiki search does not find the version:
+若 Wiki 检索未找到版本：
 
-1. Query TAPD iterations by created date and title/name until the requested version is found. Prefer `created desc` when searching recent versions.
-2. Import only the matched iteration and its stories into Wiki:
+1. 按创建日期和标题／名称查询 TAPD 迭代，直到找到所需版本。检索近期版本时优先使用 `created desc`。
+2. 仅将匹配的迭代及其故事导入 Wiki：
 
 ```bash
 python3 skills/kv-llm-wiki/scripts/import_tapd.py \
@@ -177,23 +177,23 @@ python3 skills/kv-llm-wiki/scripts/import_tapd.py \
   --download-inline-images
 ```
 
-3. Validate Wiki.
-4. Generate the release notes from the newly written Wiki pages.
+3. 校验 Wiki。
+4. 根据新写入的 Wiki 页面生成版本说明。
 
-Do not generate final release notes directly from transient TAPD JSON unless Wiki import or validation is blocked. If blocked, produce a clearly marked draft and list the blocker.
+除非 Wiki 导入或校验受阻，否则不要直接根据临时 TAPD JSON 生成最终版本说明。若受阻，生成明确标记的草稿并列出阻塞原因。
 
-## Internal Validation Checks
+## 内部校验检查
 
-Before finalizing, verify internally:
+定稿前，内部校验：
 
-- version number and normalized version;
-- product name and evidence used for it;
-- target customer/reader context and evidence used for it;
-- TAPD workspace id and iteration id;
-- version `wiki_id`;
-- requirement `wiki_id` and TAPD story id for each release-note item;
-- production-stage TAPD bug ids, exact discovery-phase field/value, and defect-to-requirement `bug_id` values;
-- dry-run or import result, including story and iteration counts;
-- `validate_wiki.py` result.
+- 版本号和规范化版本；
+- 产品名称及其使用的证据；
+- 目标客户／读者背景及其使用的证据；
+- TAPD 工作区 ID 和迭代 ID；
+- 版本 `wiki_id`；
+- 每个版本说明条目的需求 `wiki_id` 和 TAPD 故事 ID；
+- 生产阶段 TAPD 缺陷 ID、准确的发现阶段字段／值，以及缺陷转需求的 `bug_id` 值；
+- 试运行或导入结果，包括故事和迭代数量；
+- `validate_wiki.py` 结果。
 
-Do not append this checklist to the generated Markdown document.
+不要将此检查清单附加到生成的 Markdown 文档中。

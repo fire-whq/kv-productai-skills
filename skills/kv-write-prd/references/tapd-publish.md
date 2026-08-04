@@ -1,52 +1,52 @@
-# TAPD Story Publish
+# TAPD 故事发布
 
-Use this reference when publishing a local Markdown PRD to TAPD story or updating an existing TAPD story.
+将本地 Markdown PRD 发布至 TAPD 故事，或更新现有 TAPD 故事时，使用本参考。
 
-## Publish workflow
+## 发布流程
 
-1. Confirm the user explicitly authorizes external writes to TAPD.
-2. Confirm workspace ID and whether to create a new story or update an existing story.
-3. Run the pre-publish completeness gate below. If it fails, stop before any TAPD write.
-4. Build a TAPD publish payload from the local PRD; do not modify the local PRD source.
-5. Validate story title format.
-6. Filter internal PRD management sections from the publish payload.
-7. Upload local images and Mermaid-rendered diagrams; replace only the publish payload with TAPD image HTML.
-8. Create or update the TAPD story.
-9. Read the story back and verify title, filtered sections, images, and diagrams.
+1. 确认用户明确授权向 TAPD 执行外部写入。
+2. 确认工作区 ID，以及是新建故事还是更新现有故事。
+3. 运行下方发布前完整性门槛。如未通过，在任何 TAPD 写入前停止。
+4. 根据本地 PRD 构建 TAPD 发布载荷；不要修改本地 PRD 来源。
+5. 校验故事标题格式。
+6. 从发布载荷中筛除内部 PRD 管理章节。
+7. 上传本地图片和 Mermaid 渲染图；仅在发布载荷中替换为 TAPD 图片 HTML。
+8. 新建或更新 TAPD 故事。
+9. 回读故事，校验标题、筛除章节、图片和图表。
 
-## Pre-publish completeness gate
+## 发布前完整性门槛
 
-Before `story add` or `story update`, verify all related prototype and PRD work is complete:
+执行 `story add` 或 `story update` 前，确认所有相关原型和 PRD 工作均已完成：
 
-- Required screenshots have been captured or supplied by the user.
-- Screenshots are stored under the PRD asset folder, for example `docs/prd/<version-folder>/assets/<PRD-ID>/`.
-- The PRD `原型截图` section references every required screenshot with local relative links.
-- The PRD's original requirement tables already contain the confirmed prototype changes; no separate prototype-field or handoff section exists.
-- Web PRDs contain the applicable function path/permission, filter, list, form, detail, status, and interaction changes. APP PRDs contain the applicable entry/scope, navigation, page content, input/config, list/detail, state, interaction, validation, system-permission/device-dependency, and notification changes.
-- Requirement tables contain only added, modified, or deleted items; unchanged fields are omitted.
-- The `原型截图` section appears before `验收标准`.
-- Every local Markdown image link in the publish payload resolves to an existing file.
-- `validate_prd.py` has passed after the screenshot and field/rule backfill.
+- 已采集必需截图或由用户提供。
+- 截图存储在 PRD 资源文件夹下，例如 `docs/prd/<version-folder>/assets/<PRD-ID>/`。
+- PRD `原型截图` 章节使用本地相对链接引用全部必需截图。
+- PRD 原有需求表格已包含确认的原型变更；不存在独立的原型字段或交接章节。
+- Web PRD 包含适用的功能路径／权限、筛选、列表、表单、详情、状态和交互变更。APP PRD 包含适用的入口／范围、导航、页面内容、输入／配置、列表／详情、状态、交互、校验、系统权限／设备能力依赖及通知变更。
+- 需求表格仅包含新增、修改或删除的条目；省略未变化字段。
+- `原型截图` 章节位于 `验收标准` 前。
+- 发布载荷内的每个本地 Markdown 图片链接均可解析至已有文件。
+- 截图和字段／规则回填后，`validate_prd.py` 已通过。
 
-If any item is incomplete, do not sync to TAPD. Stop and report:
+若任一项目未完成，不要同步至 TAPD。停止并报告：
 
-1. what is missing or failed;
-2. the safest handling plan, such as asking the user to provide the screenshot, re-running screenshot capture, saving the supplied image into assets, or updating the PRD first;
-3. the exact condition that must be satisfied before TAPD sync can continue.
+1. 缺失或失败的内容；
+2. 最安全的处理方案，例如请用户提供截图、重新采集截图、将提供的图片保存至资源目录，或先更新 PRD；
+3. TAPD 同步继续前必须满足的准确条件。
 
-Only continue with TAPD sync after the missing screenshot/backfill issue is fixed and validation passes. A local dry-run/preview is allowed for diagnosis, but external TAPD writes are not allowed until this gate passes.
+仅在修复缺失截图／回填问题且校验通过后，才继续 TAPD 同步。允许为诊断执行本地试运行／预览，但在通过此门槛前不允许向 TAPD 进行外部写入。
 
-## Story title format
+## 故事标题格式
 
-TAPD story title must start with one of:
+TAPD 故事标题必须以下列内容之一开头：
 
 - `【APP】`
 - `【SaaS】`
 - `【SaaS+APP】`
 
-Do not include version number or version-info fields in the title.
+标题中不要包含版本号或版本信息字段。
 
-Correct examples:
+正确示例：
 
 ```text
 【APP】P0001 APP 设备分享方式优化
@@ -54,18 +54,18 @@ Correct examples:
 【SaaS+APP】P0002 宠物定位器二维码铭牌功能
 ```
 
-Wrong examples:
+错误示例：
 
 ```text
 V2.13.0 分润优化-P0003 客户分润提现与付款流程优化
 【SaaS】V2.13.0 P0003 客户分润提现与付款流程优化
 ```
 
-Put version ownership in TAPD iteration, label, linked version field, or publish note, not in the title.
+将版本归属写入 TAPD 迭代、标签、关联版本字段或发布说明，不要写入标题。
 
-## Publish payload filtering
+## 发布载荷筛选
 
-Remove these local PRD management parts from the TAPD payload:
+从 TAPD 发布载荷中移除以下本地 PRD 管理内容：
 
 - `0. 基本信息`
 - `1. 基本信息`
@@ -77,39 +77,39 @@ Remove these local PRD management parts from the TAPD payload:
 - `本次变更清单`
 - `Addendum / 来源与关联文档`
 
-Filtering only affects the TAPD payload. Never remove these sections from the local PRD unless the user explicitly requests that edit.
+筛选仅影响 TAPD 发布载荷。除非用户明确要求编辑，否则绝不从本地 PRD 中删除这些章节。
 
-## Image handling
+## 图片处理
 
-- Keep local PRD image links as local relative paths.
-- Upload images only while building the TAPD payload.
-- Replace Markdown image references in the payload with TAPD returned `html_code`.
-- Do not write TAPD image links back to the local PRD.
-- Upload both prototype screenshots and Mermaid-rendered diagrams.
+- 保持本地 PRD 图片链接为本地相对路径。
+- 仅在构建 TAPD 发布载荷时上传图片。
+- 将发布载荷中的 Markdown 图片引用替换为 TAPD 返回的 `html_code`。
+- 不要将 TAPD 图片链接回写至本地 PRD。
+- 同时上传原型截图和 Mermaid 渲染图。
 
-## Mermaid diagrams
+## Mermaid 图表
 
-- Keep Mermaid source in the local PRD for maintainability.
-- Render Mermaid code blocks to PNG before publishing to TAPD.
-- Prefer official `mermaid-cli` / `mmdc` when available.
-- TAPD story body must not contain Mermaid code blocks.
-- Read back the story and verify diagrams are `<img>` elements.
+- 在本地 PRD 中保留 Mermaid 源码以便维护。
+- 发布至 TAPD 前，将 Mermaid 代码块渲染为 PNG。
+- 可用时优先使用官方 `mermaid-cli` / `mmdc`。
+- TAPD 故事正文不得包含 Mermaid 代码块。
+- 回读故事并确认图表为 `<img>` 元素。
 
-## Recommended verification
+## 推荐校验
 
-Before writing:
+写入前：
 
-- Generate a dry-run HTML preview when a publish script is available.
-- Check filtered terms are absent.
-- Check Mermaid source is absent.
-- Count expected `<img>` tags.
+- 发布脚本可用时，生成试运行 HTML 预览。
+- 检查已筛除的词语不存在。
+- 检查 Mermaid 源码不存在。
+- 统计预期的 `<img>` 标签数量。
 
-After writing:
+写入后：
 
-|PRD|Story ID|Title|Image count|Filtered terms|Mermaid|
+|PRD|故事 ID|标题|图片数量|筛除词语|Mermaid|
 |---|---|---|---:|---|---|
 |P0003|xxx|【SaaS】P0003 xxx|9|none|rendered as image|
 
-## Version update note
+## 版本更新说明
 
-When updating an existing story and the user requests a change summary, add a TAPD-only `版本更新说明` block at the top of the publish payload. Do not write that block back to the local PRD.
+更新现有故事且用户要求变更摘要时，在发布载荷顶部添加仅用于 TAPD 的 `版本更新说明` 区块。不要将该区块回写至本地 PRD。

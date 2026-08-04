@@ -1,14 +1,14 @@
-# Contribution Flow
+# 贡献流程
 
-Use small, skill-scoped changes.
+采用范围小且聚焦单个技能的修改。
 
-Before submitting an update:
+提交更新前：
 
-1. Explain which skill changed and why.
-2. Keep `SKILL.md` concise and move detailed material into `references/`.
-3. Prefer deterministic scripts for repeated fragile operations.
-4. Run repository safety and validation scripts.
-5. Include the mirror sync impact in the change note.
+1. 说明修改了哪个技能及其原因。
+2. 保持 `SKILL.md` 简洁，将详细资料移入 `references/`。
+3. 对重复且易出错的操作，优先使用结果确定的脚本。
+4. 运行仓库安全检查和校验脚本。
+5. 在变更说明中写明对镜像同步的影响。
+6. 新增或修改的说明文档、模板、代码注释和面向使用者的提示文案使用简体中文；仅保留命令、代码、路径、配置键与专有技术名称。
 
-Do not add README, installation guide, or changelog files inside individual skill folders. Keep those documents at repository level.
-
+不要在各个技能文件夹内新增 README、安装指南或更新日志；这些文档应保留在仓库级别。

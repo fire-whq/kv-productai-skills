@@ -1,16 +1,16 @@
-Use $kv-web-design to generate a high-fidelity enterprise admin dialog flow.
+使用 $kv-web-design 生成高保真企业管理后台弹窗流程。
 
-Page type: dialogFlow
-Business goal: {one measurable sentence}
-Dialog scope: {form dialog | confirmation | import flow}
-Requirements:
-- Dialog has title, close icon, content area, secondary cancel, primary confirm, and loading state.
-- Destructive actions name the consequence and require confirmation.
-- Import flows cover selecting file, uploading, success, failure, retry or continue.
+页面类型：dialogFlow
+业务目标：{一句可衡量的描述}
+弹窗范围：{表单弹窗 | 确认弹窗 | 导入流程}
+要求：
+- 弹窗应包含标题、关闭图标、内容区、次要取消操作、主要确认操作和加载状态。
+- 破坏性操作须明确后果并要求确认。
+- 导入流程须覆盖选择文件、上传、成功、失败、重试或继续。
 
-States:
-- Default, validation error, submitting/uploading, success, failure, cancel.
+状态：
+- 默认、校验错误、提交中/上传中、成功、失败、取消。
 
-Output:
-- Runnable HTML or project-native UI code.
-- State machine, transitions, and recovery actions.
+输出：
+- 可运行的 HTML 或项目原生 UI 代码。
+- 状态机、状态迁移和恢复操作。

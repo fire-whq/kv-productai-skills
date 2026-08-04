@@ -1,14 +1,14 @@
-Use $kv-web-design to review this enterprise admin Web prototype.
+使用 $kv-web-design 审查此企业管理后台 Web 原型。
 
-Review scope:
-- Page type and business goal.
-- Layout and information density.
-- Token, spacing, and visual hierarchy.
-- Component contract match.
-- State coverage and recovery paths.
-- Accessibility baseline.
+审查范围：
+- 页面类型和业务目标。
+- 布局和信息密度。
+- Token、间距和视觉层级。
+- 组件契约匹配情况。
+- 状态覆盖和恢复路径。
+- 无障碍基线。
 
-Output:
-- Lead with concrete issues, ordered by severity.
-- Reference affected UI areas or files/lines when available.
-- Tie each issue to a rule in references/design-rules.md, references/component-contracts.md, or references/review-checklist.md.
+输出：
+- 以具体问题开头，并按严重程度排序。
+- 可用时引用受影响的 UI 区域或文件/行。
+- 将每个问题关联至 references/design-rules.md、references/component-contracts.md 或 references/review-checklist.md 中的规则。

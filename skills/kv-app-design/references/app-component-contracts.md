@@ -1,67 +1,67 @@
-# APP Component Contracts
+# APP 组件契约
 
-Use these contracts when generating APP prototypes. Translate them to HTML, React, SwiftUI, Flutter, or another mobile UI stack as needed.
+生成 APP 原型时使用这些契约。按需将其转换为 HTML、React、SwiftUI、Flutter 或其他移动 UI 技术栈。
 
-## Component Inventory
+## 组件清单
 
-| Component | Use For | Required States |
+| 组件 | 用途 | 必需状态 |
 | --- | --- | --- |
-| `PhoneFrame` | Browser-preview device canvas | normal, scrollable, overflow-safe |
-| `TopNav` | title, back, right action | default, hidden right action, modal close |
-| `BottomTabs` | primary APP navigation | active, inactive, disabled, center action optional |
-| `ActionButton` | primary/secondary/destructive actions | default, pressed, disabled, loading |
-| `FormField` | APP inputs and verification code | focus, invalid, disabled, filled |
-| `ListItem` | settings, choices, records | default, selected, disabled, disclosure |
-| `StatusChip` | battery, signal, GPS/LBS, posture, online/offline | normal, warning, error, stale |
-| `MapCanvas` | live location and history | loading, selected marker, no data, failed |
-| `BottomSheet` | details, choices, map card, partial form | collapsed, expanded, loading, error |
-| `Modal` | confirmation and blocking flows | open, loading, success, failure |
-| `Toast` / `Banner` | lightweight feedback | info, success, warning, error |
-| `Progress` | firmware/upload/checking | idle, running, success, failure |
+| `PhoneFrame` | 浏览器预览设备画布 | 正常、可滚动、防溢出 |
+| `TopNav` | 标题、返回、右侧操作 | 默认、隐藏右侧操作、关闭弹窗 |
+| `BottomTabs` | APP 主导航 | 激活、未激活、禁用、可选中间操作 |
+| `ActionButton` | 主要/次要/危险操作 | 默认、按下、禁用、加载中 |
+| `FormField` | APP 输入和验证码 | 聚焦、无效、禁用、已填写 |
+| `ListItem` | 设置、选择、记录 | 默认、选中、禁用、披露 |
+| `StatusChip` | 电量、信号、GPS/LBS、姿态、在线/离线 | 正常、警告、错误、过期 |
+| `MapCanvas` | 实时位置和历史 | 加载中、选中标记点、无数据、失败 |
+| `BottomSheet` | 详情、选择、地图卡片、局部表单 | 收起、展开、加载中、错误 |
+| `Modal` | 确认和阻断流程 | 打开、加载中、成功、失败 |
+| `Toast` / `Banner` | 轻量反馈 | 信息、成功、警告、错误 |
+| `Progress` | 固件/上传/检查 | 空闲、运行中、成功、失败 |
 
-## Navigation Contract
+## 导航契约
 
-- Use `TopNav` for stack pages unless the screen is an immersive full-screen state such as incoming call.
-- Back action must specify behavior: return, close, minimize, cancel, or keep task running.
-- Bottom tabs should represent stable APP sections. Do not use bottom tabs for step-by-step wizard actions.
+- 除非页面是来电等沉浸式全屏状态，否则对栈式页面使用 `TopNav`。
+- 返回操作必须明确行为：返回、关闭、最小化、取消或保持任务运行。
+- 底部标签应表示稳定的 APP 分区。不要将底部标签用于逐步向导操作。
 
-## Form Contract
+## 表单契约
 
-- Show labels or strong placeholders for every required field.
-- Provide validation failure near the field and a submit-level message when submission fails.
-- Verification code screens need countdown, resend disabled state, invalid code, expired code, and submit loading.
-- Keyboard overlap must not hide the primary action; use scroll or fixed bottom action.
+- 为每个必填字段显示标签或明确的占位提示。
+- 在字段附近显示校验失败信息，提交失败时提供提交级提示。
+- 验证码页面需要倒计时、禁止重发状态、验证码无效、验证码过期和提交加载中。
+- 键盘遮挡不得隐藏主要操作；使用滚动或底部固定操作。
 
-## Device Card Contract
+## 设备卡片契约
 
-- Show device name, online/offline status, battery, signal, location freshness, and primary action.
-- Device action buttons must reflect availability: disabled offline, warning low battery, busy during ongoing tasks.
-- Device-specific status must include text, not color alone.
+- 显示设备名称、在线/离线状态、电量、信号、定位新鲜度和主要操作。
+- 设备操作按钮必须反映可用性：离线时禁用、低电量时警告、任务进行中时忙碌。
+- 设备特定状态必须包含文本，不能只用颜色表示。
 
-## Map Contract
+## 地图契约
 
-- Provide a map surface with visible marker, selected marker detail, last update, and map controls.
-- Show positioning mode: GPS, LBS, Wi-Fi, or unknown.
-- Show stale location when last update is old.
-- Provide empty/no-location and query-failed states.
+- 提供带可见标记点、选中标记点详情、最后更新时间和地图控件的地图区域。
+- 显示定位模式：GPS、LBS、Wi-Fi 或未知。
+- 最后更新时间较早时显示定位过期。
+- 提供空/无定位和查询失败状态。
 
-## Call Contract
+## 通话契约
 
-- Incoming call: device/avatar, device name, ringing timer, accept, reject, timeout.
-- In-call: duration, speaker, mute, minimize/back behavior, end call.
-- Outgoing call: dialing, unreachable/offline, rejected, timeout, connected.
-- Every terminal state returns somewhere explicit and records whether a call was missed, rejected, or ended.
+- 来电：设备/头像、设备名称、响铃计时器、接听、拒绝、超时。
+- 通话中：时长、扬声器、静音、最小化/返回行为、结束通话。
+- 呼出：拨号中、不可达/离线、被拒绝、超时、已接通。
+- 每个终态均应有明确去向，并记录通话是未接听、被拒绝还是已结束。
 
-## Firmware Contract
+## 固件契约
 
-- Entry points: device home banner, settings row, firmware page.
-- States: current/latest version, update available, no update, precheck failed, upgrading progress, success, failure/retry.
-- Preconditions: device online, battery threshold, network status, charging or not if relevant.
-- Warn about not closing the device/app only when it affects the operation.
+- 入口：设备首页横幅、设置行、固件页面。
+- 状态：当前/最新版本、有可用更新、无更新、前置检查失败、升级进度、成功、失败/重试。
+- 前置条件：设备在线、电量阈值、网络状态，以及适用时是否充电。
+- 仅在影响操作时，提示不要关闭设备/app。
 
-## Feedback Contract
+## 反馈契约
 
-- Use toast for lightweight success/failure.
-- Use banner for persistent warnings.
-- Use modal for blocking or irreversible choices.
-- Use bottom sheet for contextual choices and map/device details.
+- 对轻量成功/失败使用 toast。
+- 对持续性警告使用 banner。
+- 对阻断性或不可逆选择使用 modal。
+- 对上下文选择和地图/设备详情使用 bottom sheet。

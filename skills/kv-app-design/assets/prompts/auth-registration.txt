@@ -1,19 +1,19 @@
-Use $kv-app-design to generate a high-fidelity mobile APP registration or login prototype.
+使用 $kv-app-design 生成高保真移动 APP 注册或登录原型。
 
-Flow type: auth/onboarding
-Business goal: {one measurable sentence}
-Fields: {phone/email/country/code/password/consent}
+流程类型：auth/onboarding
+业务目标：{一句可衡量的描述}
+字段：{phone/email/country/code/password/consent}
 
-Screens:
-- Method selection if needed.
-- Account input.
-- Verification code.
-- Password/profile setup if needed.
-- Success and failure result.
+页面：
+- 需要时提供方式选择。
+- 账号输入。
+- 验证码。
+- 需要时提供密码或个人资料设置。
+- 成功和失败结果。
 
-States:
-- Empty input, invalid format, code countdown, resend disabled, expired code, wrong code, submit loading, network error, success.
+状态：
+- 空输入、格式无效、验证码倒计时、禁止重发、验证码过期、验证码错误、提交加载中、网络错误、成功。
 
-Output:
-- Runnable HTML or project-native mobile UI code.
-- Screen flow, component mapping, state branches, and acceptance criteria.
+输出：
+- 可运行的 HTML 或项目原生移动 UI 代码。
+- 页面流程、组件映射、状态分支和验收标准。

@@ -1,19 +1,19 @@
-Use $kv-app-design to generate a high-fidelity mobile APP device home prototype.
+使用 $kv-app-design 生成高保真移动 APP 设备首页原型。
 
-Flow type: deviceHome
-Business goal: {one measurable sentence}
-Device fields: {name, online status, battery, signal, location, features}
+流程类型：deviceHome
+业务目标：{一句可衡量的描述}
+设备字段：{name, online status, battery, signal, location, features}
 
-Screens/regions:
-- Top device summary.
-- Map or main status area when relevant.
-- Quick action grid.
-- Device status cards.
-- Settings or details entry.
+页面/区域：
+- 顶部设备摘要。
+- 适用时提供地图或主状态区域。
+- 快捷操作宫格。
+- 设备状态卡片。
+- 设置或详情入口。
 
-States:
-- Online, offline, low battery, weak signal, stale location, busy, permission limit, feature unsupported.
+状态：
+- 在线、离线、低电量、信号弱、定位过期、忙碌、权限受限、功能不支持。
 
-Output:
-- Runnable HTML or project-native mobile UI code.
-- Screen flow, component mapping, state branches, and acceptance criteria.
+输出：
+- 可运行的 HTML 或项目原生移动 UI 代码。
+- 页面流程、组件映射、状态分支和验收标准。

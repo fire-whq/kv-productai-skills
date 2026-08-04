@@ -1,20 +1,20 @@
-Use $kv-web-design to generate a high-fidelity enterprise admin map console.
+使用 $kv-web-design 生成高保真企业管理后台地图控制台。
 
-Page type: mapConsole
-Business goal: {one measurable sentence}
-Layout:
-- Sidebar 240px, topbar 60px, page background #F6F8FC.
-- Content uses three columns: customer list 260px, device list 360px, map auto.
+页面类型：mapConsole
+业务目标：{一句可衡量的描述}
+布局：
+- 侧栏 240px，顶栏 60px，页面背景为 #F6F8FC。
+- 内容区使用三栏：客户列表 260px、设备列表 360px、地图自适应。
 
-Interactions:
-- Search customer.
-- Select customer to filter devices.
-- Select device to highlight list row and map point.
-- Map point opens an information bubble.
+交互：
+- 搜索客户。
+- 选择客户后筛选设备。
+- 选择设备后高亮列表行和地图点位。
+- 点击地图点位打开信息气泡。
 
-States:
-- Map loading, no device data, query failed, selected device, offline device, permission limit.
+状态：
+- 地图加载中、无设备数据、查询失败、已选设备、离线设备、权限限制。
 
-Output:
-- Runnable HTML or project-native UI code.
-- Three-column linkage explanation and recovery states.
+输出：
+- 可运行的 HTML 或项目原生 UI 代码。
+- 三栏联动说明和恢复状态。

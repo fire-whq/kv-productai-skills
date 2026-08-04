@@ -1,17 +1,17 @@
-Use $kv-web-design to generate a high-fidelity enterprise admin dashboard.
+使用 $kv-web-design 生成高保真企业管理后台仪表盘。
 
-Page type: dashboard
-Business goal: {one measurable sentence}
-Metrics: {metric name, unit, period, trend, drill-down target}
-Layout:
-- Top filters.
-- KPI cards.
-- Chart sections.
-- Supporting table or event list.
+页面类型：dashboard
+业务目标：{一句可衡量的描述}
+指标：{指标名称、单位、周期、趋势、下钻目标}
+布局：
+- 顶部筛选。
+- KPI 卡片。
+- 图表分区。
+- 辅助表格或事件列表。
 
-States:
-- Loading, empty, chart query failed, partial data, permission limit.
+状态：
+- 加载中、空状态、图表查询失败、部分数据、权限限制。
 
-Output:
-- Runnable HTML or project-native UI code.
-- Metric definitions, interaction notes, and acceptance criteria.
+输出：
+- 可运行的 HTML 或项目原生 UI 代码。
+- 指标定义、交互说明和验收标准。

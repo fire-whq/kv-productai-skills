@@ -1,16 +1,16 @@
-# Delta PRD
+# 增量 PRD
 
-Use Delta PRD for optimization requirements on existing products: field additions, rule changes, permission changes, workflow changes, status changes, settlement changes, or prototype-review backfills.
+对现有产品的优化需求使用增量 PRD：字段新增、规则变更、权限变更、流程变更、状态变更、结算变更或原型评审回填。
 
-## Principle
+## 原则
 
-Write the change first. Existing behavior is only included when it explains why the change is needed, contrasts with the new behavior, or affects compatibility and migration.
+优先说明变更。仅当现有行为能够解释变更原因、对比新行为，或影响兼容性与迁移时，才纳入现有行为。
 
-Do not write an existing-system manual in the main PRD body.
+不要在 PRD 正文中编写现有系统操作手册。
 
-## Required structure
+## 必需结构
 
-Use the shared Web/APP top-level structure:
+使用通用 Web/APP 顶层结构：
 
 ```markdown
 ## 1. 基本信息
@@ -23,70 +23,70 @@ Use the shared Web/APP top-level structure:
 ## 9. 变更记录
 ```
 
-Under `4. 需求说明`, split content by functional point. Each functional point uses: `核心需求`、`功能路径`、`流程图（仅复杂场景）`、`补充规则与异常`、`原型参考（按需）`。Use client-specific field tables only when fields or mappings must be specified. Put verified screenshots at the end of their matching functional point; add a standalone index only when the user explicitly requests it.
+在 `4. 需求说明` 下按功能点拆分内容。每个功能点使用：`核心需求`、`功能路径`、`流程图（仅复杂场景）`、`补充规则与异常`、`原型参考（按需）`。仅在必须明确字段或映射时使用端侧专用字段表格。将已校验截图置于对应功能点末尾；仅在用户明确要求时新增独立索引。
 
-## Change summary
+## 变更摘要
 
-Start with a concise release delta that states:
+开头使用简洁的发布增量说明，明确：
 
-- What is added.
-- What is changed.
-- What is removed or no longer supported.
-- Only include an out-of-scope item when it is needed to prevent a material scope misunderstanding.
+- 新增内容。
+- 修改内容。
+- 删除或不再支持的内容。
+- 仅在有助于避免重大范围误解时，才纳入范围外事项。
 
-Avoid background paragraphs before the change summary.
+避免在变更摘要前加入背景段落。
 
-## Change overview table
+## 变更概览表
 
-Every Delta PRD should include a table like this:
+每份增量 PRD 均应包含如下表格：
 
 |变更点|现状|本期调整|变更类型|影响对象|优先级|
 |---|---|---|---|---|---|
 |提现金额生成|客户手动输入提现金额|系统按可提现收益明细自动汇总|修改|客户、上级服务商、财务|P0|
 
-Use only these change types:
+仅使用以下变更类型：
 
 - `新增`
 - `修改`
 - `删除`
 
-## Detail requirement format
+## 详细需求格式
 
-Use short headings and lists for functional behavior, rules, and exceptions. Start each functional point with 1–3 added, modified, or deleted conclusions; bold mandatory scope, permission, data, or failure constraints. Reserve tables for the change overview, field mappings, and analytics. Do not duplicate a rule that is already stated in the core requirement, path, or diagram.
+功能行为、规则和异常使用简短标题与列表。每个功能点以 1–3 条新增、修改或删除结论开头；对强制范围、权限、数据或失败约束加粗。表格仅用于变更概览、字段映射和数据分析。不要重复已经在核心需求、路径或图中说明的规则。
 
-## Existing logic
+## 现有逻辑
 
-Move existing logic to `Addendum / 现有逻辑与来源` unless it is required to understand the change.
+除非理解变更必须依赖现有逻辑，否则将其移至 `Addendum / 现有逻辑与来源`。
 
-Keep only these in the main body:
+正文中仅保留：
 
-- One-line current behavior in the change overview table.
-- One-line compatibility note.
-- Existing status or permission when directly changed.
+- 变更概览表中的一行现状行为。
+- 一行兼容性说明。
+- 被直接变更的现有状态或权限。
 
-## Page and field changes
+## 页面和字段变更
 
-Only list added, modified, or removed fields. Omit unchanged fields and do not add a blanket unchanged-fields note to the PRD body.
+只列出新增、修改或删除的字段。省略未变化字段，不要在 PRD 正文中新增笼统的“字段未变更”说明。
 
-For filters and form fields, include type, length, and constraints. For list/detail fields, include display rules.
+筛选条件和表单字段应包含类型、长度和约束。列表／详情字段应包含展示规则。
 
-## Flowcharts
+## 流程图
 
-Draw the changed path, not the full historical system. Use existing gray nodes only as context.
+绘制变更路径，而非完整历史系统。已有灰色节点仅作为背景。
 
-Use diagrams only for branching, state changes, exception recovery, or multi-role coordination. Do not draw a diagram for a linear page-operation path. Under every retained diagram, add a text legend: `灰色：已有功能；橙色：修改功能；绿色：新增功能。`
+仅在分支、状态变更、异常恢复或多角色协同时使用图。不要为线性的页面操作路径绘图。每张保留的图下均添加文字图例：`灰色：已有功能；橙色：修改功能；绿色：新增功能。`
 
-Required color classes:
+必需颜色类别：
 
-- `existing`: gray, existing context.
-- `modified`: orange, changed logic.
-- `added`: green, new logic.
+- `existing`：灰色，已有背景。
+- `modified`：橙色，修改逻辑。
+- `added`：绿色，新增逻辑。
 
-## Acceptance criteria
+## 验收标准
 
-Group acceptance criteria by change point. Each AC must map to a row in the change overview table.
+按变更点归组验收标准。每项 AC 必须对应变更概览表中的一行。
 
-Use Gherkin blocks for core behavior:
+核心行为使用 Gherkin 代码块：
 
 ```gherkin
 Given ...
@@ -95,21 +95,21 @@ Then ...
 And ...
 ```
 
-For every functional point, include at least one matching acceptance criterion. Data synchronization, defaults, historical compatibility, and failure paths each require testable acceptance criteria when applicable.
+每个功能点至少包含一项对应的验收标准。数据同步、默认值、历史兼容性和失败路径在适用时均需提供可测试的验收标准。
 
-## Synchronization and analytics
+## 同步和数据分析
 
-For synchronization changes, specify the direction, participating and excluded business fields, defaults, historical compatibility, failure handling, and acceptance. Use business names in the PRD body rather than storage or API field names.
+对于同步变更，明确方向、参与和排除的业务字段、默认值、历史兼容性、失败处理和验收。PRD 正文中使用业务名称，而不是存储或 API 字段名。
 
-Keep analytics to the smallest useful set: core funnel and key failure counts. Prefer count-only events and include a `端` column (APP/H5/Web/服务端) in the analytics table.
+数据分析保持为最小可用集合：核心漏斗和关键失败次数。优先使用仅计数事件，并在数据分析表中包含 `端` 列（APP/H5/Web/服务端）。
 
-## Review checklist
+## 评审检查清单
 
-Before delivery, check:
+交付前检查：
 
-- The first screen of the PRD tells the reader what changed.
-- Existing behavior is not repeated as a system manual.
-- Every change row has a matching detailed rule and acceptance criterion.
-- Page fields only list deltas unless full-field inventory is explicitly requested.
-- Addendum contains historical logic, evidence, and source links.
-- Every embedded screenshot has passed its applicable APP or Web screenshot-quality gate.
+- PRD 首屏可让读者理解变更内容。
+- 未将现有行为重复写成系统操作手册。
+- 每条变更行都有对应的详细规则和验收标准。
+- 除非明确要求完整字段清单，否则页面字段只列出增量。
+- Addendum 包含历史逻辑、证据和来源链接。
+- 每张嵌入截图均已通过适用的 APP 或 Web 截图质量门槛。

@@ -1,19 +1,19 @@
-Use $kv-web-design to generate a high-fidelity enterprise admin list page.
+使用 $kv-web-design 生成高保真企业管理后台列表页面。
 
-Page type: list
-Business goal: {one measurable sentence}
-Main entity and fields: {entity, fields, statuses, actions}
-Layout:
-- Sidebar 240px, topbar 60px, page background #F6F8FC.
-- Breadcrumb matches the selected menu path.
-- Filter card and table card are separate white cards with a 16px gap.
-- Filter items use embedded labels; query and reset buttons follow the last filter item.
-- Table card contains toolbar, table, and pagination.
+页面类型：list
+业务目标：{一句可衡量的描述}
+主实体和字段：{实体、字段、状态、操作}
+布局：
+- 侧栏 240px，顶栏 60px，页面背景为 #F6F8FC。
+- 面包屑与选中的菜单路径一致。
+- 筛选卡片和表格卡片为两张独立白色卡片，间距 16px。
+- 筛选项使用内嵌标签；查询和重置按钮紧跟最后一个筛选项。
+- 表格卡片包含工具栏、表格和分页。
 
-States:
-- Loading, empty, error, normal data, disabled, permission limit.
-- At least one row action has confirmation and success/failure feedback.
+状态：
+- 加载中、空状态、错误、正常数据、禁用、权限限制。
+- 至少一个行操作应包含确认以及成功/失败反馈。
 
-Output:
-- Runnable HTML or project-native UI code.
-- Component mapping, state branches, interaction notes, and acceptance criteria.
+输出：
+- 可运行的 HTML 或项目原生 UI 代码。
+- 组件映射、状态分支、交互说明和验收标准。

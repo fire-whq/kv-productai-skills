@@ -1,8 +1,8 @@
-# KV ProductAI Skills
+# KV ProductAI 技能集
 
-ProductAI 团队 Codex / WorkBuddy skills 集合，用于沉淀 JimiLife / ProductAI 产品工作中的 PRD、原型、Wiki、版本说明、产品台账、多语言和设备资料分析流程。
+ProductAI 团队 Codex / WorkBuddy 技能集合，用于沉淀 JimiLife / ProductAI 产品工作中的 PRD、原型、Wiki、版本说明、产品台账、多语言和设备资料分析流程。
 
-## Skills
+## 技能列表
 
 - `kv-app-design`: 移动 APP 高保真原型生成、修订和评审。
 - `kv-web-design`: SaaS / Web 管理后台高保真原型生成、修订和评审。
@@ -14,31 +14,31 @@ ProductAI 团队 Codex / WorkBuddy skills 集合，用于沉淀 JimiLife / Produ
 - `kv-device-analysis`: IoT 硬件资料分析并转化为 APP 产品需求。
 - `kv-daily-wiki-archive`: Product Work 日常上下文归档到长期 Wiki 的候选生成和确认流程。
 
-## Source Of Truth
+## 唯一可信来源
 
-本仓库是 `kv-*` skills 的上游主源。
+本仓库是 `kv-*` 技能的上游主源。
 
 - ProductAI 项目内的 `skills/` 是运行镜像。
 - ProductAI 项目内的 `.workbuddy/skills/` 是 WorkBuddy 项目镜像。
 - `~/.codex/skills/` 是 Codex 全局镜像。
 
-修改 skill 时优先修改本仓库。若因为 ProductAI 现场任务临时修改了 ProductAI 项目内的 `skills/`，完成后必须把差异回流到本仓库。
+修改技能时优先修改本仓库。若因为 ProductAI 现场任务临时修改了 ProductAI 项目内的 `skills/`，完成后必须把差异回流到本仓库。
 
-## Basic Flow
+## 基本流程
 
 1. 修改本仓库 `skills/<skill-name>/`。
-2. 运行安全扫描和 skill 校验。
+2. 运行安全扫描和技能校验。
 3. 更新 `CHANGELOG.md`。
 4. 同步到 ProductAI 项目镜像。
 5. 同步到 WorkBuddy / Codex 镜像。
 6. 在真实 ProductAI 任务中验证。
 
-## History
+## 历史记录
 
-- See `CHANGELOG.md` for release-style update records.
-- See `docs/update-history.md` for migrated ProductAI skill history and mirror-sync context.
+- 发布形式的更新记录请参阅 `CHANGELOG.md`。
+- 已迁移的 ProductAI 技能历史和镜像同步背景请参阅 `docs/update-history.md`。
 
-## Safety
+## 安全要求
 
 即使当前仅用于团队内部，也按可公开仓库标准检查：
 

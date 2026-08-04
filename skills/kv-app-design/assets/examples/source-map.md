@@ -1,18 +1,18 @@
-# Source APP Prototype Map
+# APP 原型源文件映射
 
-Canonical source directory:
+规范源目录：
 
 - `../../docs/prototypes/app-design/`: copied from `/Users/jim-kevin/Worker/AI 库/ai-product-os/h5-call`.
 
-This is the canonical APP prototype source for this skill. It is a Vite/React/TypeScript mobile H5 prototype with source code, package metadata, Vite/Tailwind/PostCSS config, public assets, hooks, store, and page components.
+这是此技能的规范 APP 原型源。它是一个 Vite/React/TypeScript 移动 H5 原型，包含源代码、包元数据、Vite/Tailwind/PostCSS 配置、公共资源、hooks、store 和页面组件。
 
-The prototype source is intentionally stored under `docs/prototypes/`, not inside the skill folder.
+原型源有意存放在 `docs/prototypes/` 下，而不在技能目录内。
 
-Excluded from migration:
+迁移时排除：
 
 - `node_modules/`
 - `dist/`
 - `.DS_Store`
-- transient build/cache files
+- 临时构建/缓存文件
 
-Use this directory as the implementation example for APP/H5 prototype generation. Do not copy one-off business labels, URLs, or placeholder assets unless the user asks to preserve them.
+将此目录作为生成 APP/H5 原型时的实现示例。除非用户要求保留，否则不要复制一次性的业务文案、URL 或占位资源。

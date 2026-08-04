@@ -1,36 +1,36 @@
-# Admin HTML Prototype AI Pack
+# 管理后台 HTML 原型 AI 文件包
 
-This folder is a platform-neutral AI context pack for enterprise admin UI prototypes.
+此目录是用于企业管理后台 UI 原型的平台无关 AI 上下文文件包。
 
-## Files
+## 文件
 
-- `AI_INSTRUCTIONS.md` - the short instruction file to give an AI assistant first.
-- `DESIGN.md` - design tokens, layout rules, page recipes, states, and quality gates.
-- `COMPONENTS.md` - reusable component contracts and page assembly patterns.
+- `AI_INSTRUCTIONS.md`：优先提供给 AI 助手的简短说明文件。
+- `DESIGN.md`：设计 Token、布局规则、页面配方、状态和质量门禁。
+- `COMPONENTS.md`：可复用组件契约和页面组装模式。
 
-## How To Use
+## 使用方式
 
-Give the whole folder to the other person. They should add all three files to their AI assistant's project knowledge, rules, memory, or custom agent context.
+将整个目录提供给使用者。应将全部三个文件添加到其 AI 助手的项目知识、规则、记忆或自定义智能体上下文中。
 
-Recommended order:
+推荐顺序：
 
 1. Add `AI_INSTRUCTIONS.md`.
 2. Add `DESIGN.md`.
 3. Add `COMPONENTS.md`.
 
-Then prompt the assistant:
+随后向助手输入：
 
 ```text
-Use the Admin HTML Prototype AI Pack in this project.
-Follow AI_INSTRUCTIONS.md, DESIGN.md, and COMPONENTS.md when generating or reviewing admin UI.
+在本项目中使用管理后台 HTML 原型 AI 文件包。
+生成或审查管理后台 UI 时，请遵循 AI_INSTRUCTIONS.md、DESIGN.md 和 COMPONENTS.md。
 ```
 
-## Platform Notes
+## 平台说明
 
-- Cursor: put the files in the project docs/rules area, or attach them as context when asking for UI work.
-- WorkBuddy/OpenClaw/other IDE agents: add the files to project knowledge or the custom agent prompt.
-- Codex: the original skill version can live under `~/.codex/skills/admin-html-prototype`, but this pack also works as normal project context.
+- Cursor：将文件放在项目文档/规则区域，或在请求 UI 工作时作为上下文附上。
+- WorkBuddy/OpenClaw/其他 IDE 智能体：将文件添加到项目知识或自定义智能体提示词中。
+- Codex：原始技能版本可位于 `~/.codex/skills/admin-html-prototype`，但本文件包同样可作为普通项目上下文使用。
 
-## Export Rule
+## 导出规则
 
-Do not split these files apart when sharing. `AI_INSTRUCTIONS.md` tells the assistant how to use the pack, while `DESIGN.md` and `COMPONENTS.md` provide the actual rules.
+分享时不要拆分这些文件。`AI_INSTRUCTIONS.md` 说明助手如何使用文件包，`DESIGN.md` 和 `COMPONENTS.md` 则提供实际规则。

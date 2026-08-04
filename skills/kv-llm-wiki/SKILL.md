@@ -3,7 +3,7 @@ name: kv-llm-wiki
 description: 为 JimiLife 建设和维护本地 Markdown LLM Wiki，完整保存 TAPD 历史需求、迭代版本、TAPD 历史需求池、业务规则、PRD 依据、方案、复盘和产品知识资料，支持 TAPD CLI 同步、hot/warm/cold 活跃度分层、关键词检索、页面读取、来源追溯和结构校验。用于导入或更新 TAPD 历史需求、查询历史方案与业务规则、在撰写 PRD 前检索相似需求、维护长期知识沉淀，或检查本地 AI 产品知识库质量。
 ---
 
-# JimiLife LLM Wiki
+# JimiLife LLM 知识库
 
 把 TAPD 作为需求与版本流程事实源，把本地 Wiki 作为可检索、可追溯的长期产品知识层。不得用摘要替代 TAPD `需求描述`中的完整 PRD；必须同时保留原始 JSON 和可读 Markdown。
 

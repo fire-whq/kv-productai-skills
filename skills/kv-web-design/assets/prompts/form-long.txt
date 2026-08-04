@@ -1,16 +1,16 @@
-Use $kv-web-design to generate a high-fidelity enterprise admin long form page.
+使用 $kv-web-design 生成高保真企业管理后台长表单页面。
 
-Page type: form
-Business goal: {one measurable sentence}
-Main entity and fields: {sections, fields, validation, related objects}
-Layout:
-- Admin shell if this is a full page.
-- Sectioned form groups.
-- Sticky bottom action area with one primary submit and one secondary cancel.
+页面类型：form
+业务目标：{一句可衡量的描述}
+主实体和字段：{分组、字段、校验、关联对象}
+布局：
+- 若为完整页面，使用后台页面框架。
+- 按分区组织表单组。
+- 固定底部操作区，包含一个主要提交操作和一个次要取消操作。
 
-States:
-- Default, required validation failure, format or length failure, submit loading, submit success, submit failure, permission or read-only limitation.
+状态：
+- 默认、必填校验失败、格式或长度校验失败、提交中、提交成功、提交失败、权限或只读限制。
 
-Output:
-- Runnable HTML or project-native UI code.
-- Field validation rules, state branches, and acceptance criteria.
+输出：
+- 可运行的 HTML 或项目原生 UI 代码。
+- 字段校验规则、状态分支和验收标准。

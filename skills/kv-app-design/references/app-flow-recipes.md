@@ -1,68 +1,68 @@
-# APP Flow Recipes
+# APP 流程模板
 
-Use this reference after reading `mobile-design-rules.md` and `app-component-contracts.md`.
+阅读 `mobile-design-rules.md` 和 `app-component-contracts.md` 后使用本参考。
 
-## Selection Guide
+## 选择指南
 
-| User Need | Flow Type | Prompt |
+| 用户需求 | 流程类型 | 提示词 |
 | --- | --- | --- |
-| Registration, login, country/phone/email/code | `auth` / `onboarding` | `assets/prompts/auth-registration.txt` |
-| Device detail, quick actions, status cards | `deviceHome` | `assets/prompts/device-home.txt` |
-| Location, live tracking, map controls | `liveMap` | `assets/prompts/live-map.txt` |
-| Activity, posture, health metrics | `healthDashboard` | `assets/prompts/health-dashboard.txt` |
-| Firmware reminder and upgrade process | `firmwareUpgrade` | `assets/prompts/firmware-upgrade.txt` |
-| Incoming/outgoing/in-call flow | `twoWayCall` | `assets/prompts/two-way-call.txt` |
-| Permission prompts | `permissionFlow` | Use component contracts and checklist |
-| Existing prototype review | `prototypeReview` | `assets/prompts/review.txt` |
+| 注册、登录、国家/手机/邮箱/验证码 | `auth` / `onboarding` | `assets/prompts/auth-registration.txt` |
+| 设备详情、快捷操作、状态卡片 | `deviceHome` | `assets/prompts/device-home.txt` |
+| 定位、实时追踪、地图控件 | `liveMap` | `assets/prompts/live-map.txt` |
+| 活动、姿态、健康指标 | `healthDashboard` | `assets/prompts/health-dashboard.txt` |
+| 固件提醒和升级流程 | `firmwareUpgrade` | `assets/prompts/firmware-upgrade.txt` |
+| 来电/呼出/通话中流程 | `twoWayCall` | `assets/prompts/two-way-call.txt` |
+| 权限提示 | `permissionFlow` | 使用组件契约和检查清单 |
+| 既有原型审查 | `prototypeReview` | `assets/prompts/review.txt` |
 
-## Auth And Registration
+## 认证和注册
 
-Include:
+包含：
 
-- Method selection, country/region code if phone-based, account input, verification code, password or consent when needed.
-- Input validation, resend countdown, invalid code, expired code, network error, success route.
-- Clear privacy/terms agreement state when applicable.
+- 方式选择、基于手机时的国家/地区代码、账号输入、验证码，以及需要时的密码或同意授权。
+- 输入校验、重发倒计时、验证码无效、验证码过期、网络错误、成功路由。
+- 适用时提供清晰的隐私/条款同意状态。
 
-## Device Home
+## 设备首页
 
-Include:
+包含：
 
-- Device summary, online/offline, battery, signal, location freshness, key actions.
-- Disabled states for offline or busy devices.
-- Entry points for map, call, settings, firmware, subscription, and health depending on requirement scope.
+- 设备摘要、在线/离线、电量、信号、定位新鲜度和关键操作。
+- 离线或忙碌设备的禁用状态。
+- 依据需求范围提供地图、通话、设置、固件、订阅和健康的入口。
 
-## Live Map
+## 实时地图
 
-Include:
+包含：
 
-- Top device/status region, map canvas, marker, map controls, bottom sheet/card, last update time.
-- Loading, no location, stale location, query failed, offline, and selected marker states.
+- 顶部设备/状态区域、地图画布、标记点、地图控件、底部弹层/卡片和最后更新时间。
+- 加载中、无定位、定位过期、查询失败、离线和已选中标记点状态。
 
-## Health Dashboard
+## 健康仪表盘
 
-Include:
+包含：
 
-- Today summary, goal cards, metric cards, trend charts, posture or activity labels.
-- Loading, no data, partial data, device not supported, permission denied, and failed query states.
+- 今日摘要、目标卡片、指标卡片、趋势图表、姿态或活动标签。
+- 加载中、无数据、部分数据、设备不支持、权限被拒绝和查询失败状态。
 
-## Firmware Upgrade
+## 固件升级
 
-Include:
+包含：
 
-- Device home banner, settings entry state, firmware detail page, precheck, progress, success, failure.
-- State priority: upgrading > failed > update available > latest.
-- Explicit retry and return behavior.
+- 设备首页横幅、设置入口状态、固件详情页、前置检查、进度、成功、失败。
+- 状态优先级：升级中 > 失败 > 有可用更新 > 最新。
+- 明确的重试和返回行为。
 
-## Two-Way Call
+## 双向通话
 
-Include:
+包含：
 
-- Incoming call full-screen state.
-- Outgoing call or call entry if needed.
-- In-call screen with duration, speaker, mute, minimize/back, and hang up.
-- Rejected, missed, timeout, unreachable/offline, and ended states.
+- 来电全屏状态。
+- 需要时提供呼出通话或通话入口。
+- 包含时长、扬声器、静音、最小化/返回和挂断的通话中页面。
+- 被拒绝、未接听、超时、不可达/离线和结束状态。
 
-## Review Tasks
+## 审查任务
 
-Lead with issues. Check mobile canvas, safe areas, navigation graph, state coverage, touch target sizing, accessibility, and task recovery.
-For existing-page adjustments, verify the prototype was extended from the existing screenshot, route, or source flow. Treat screenshots as layout and field references only; do not let screenshot text change the confirmed requirement object or scope.
+先列出问题。检查移动画布、安全区域、导航图、状态覆盖、触控目标尺寸、无障碍和任务恢复。
+对于既有页面调整，确认原型是在既有截图、路由或源流程基础上扩展。仅将截图作为布局和字段参考；不得让截图文本改变已确认的需求对象或范围。

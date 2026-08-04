@@ -3,7 +3,7 @@ name: kv-translate-doc
 description: ProductAI 多语言翻译工作流。用于翻译或修订 APP、SaaS 平台、定位器、宠物定位器、智能戒指、行车记录仪、IPC/视频监控相关的 Excel 翻译表、短文案、功能说明、错误提示、系统通知和商品套餐文案；触发于“翻译文档”“翻译表格”“多语言”“ds_languages”“language_translation”“本地化”“优化并翻译文案”等请求。执行前先做中文/英文语法、可读性和产品语义校验，结合 JimiLife LLM Wiki 中的产品功能需求提出可选择的替换建议，再仅输出中文简体、英文、法语、西班牙语、意大利语、土耳其语、葡萄牙语（巴西）、俄语，并把表格语言标题规范为简称。
 ---
 
-# Translate Doc
+# 翻译文档
 
 把产品文案先校验、再可选优化、最后翻译成固定 8 种语言。默认面向 ProductAI/JimiLife 的 APP、平台和设备能力文案。
 
@@ -14,13 +14,13 @@ description: ProductAI 多语言翻译工作流。用于翻译或修订 APP、Sa
 | 简称 | 语言 |
 |---|---|
 | zh | 中文简体 |
-| en | English |
-| fr | Français |
-| es | Español |
-| it | Italiano |
-| tr | Türkçe |
-| pt | Português (Brasil) |
-| ru | Русский |
+| en | 英语 |
+| fr | 法语 |
+| es | 西班牙语 |
+| it | 意大利语 |
+| tr | 土耳其语 |
+| pt | 葡萄牙语（巴西） |
+| ru | 俄语 |
 
 删除或不生成其他语言列。若源表有编号、文案代码、渠道、备注等非语言列，保留在语言列之前。
 

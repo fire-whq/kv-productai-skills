@@ -1,56 +1,56 @@
-# APP Prototype Review Checklist
+# APP 原型审查清单
 
-Use this before delivery or when reviewing an existing APP prototype.
+交付前或审查既有 APP 原型时使用此清单。
 
-## Structure Gate
+## 结构门禁
 
-- Screen list and navigation graph are clear.
-- Existing-page adjustments preserve the current route, source screen structure, and entry point unless a redesign was explicitly requested.
-- User-provided screenshots are used as page, field, style, and interaction references only; the confirmed requirement object and scope are not changed by screenshot text.
-- First viewport shows the real APP screen or entry flow.
-- Screen dimensions and safe areas are intentional.
-- Top navigation, bottom navigation, fixed actions, sheets, and modals do not overlap content.
-- Scrollable regions preserve access to primary actions.
+- 页面列表和导航图清晰。
+- 除非明确要求重新设计，否则既有页面调整保留当前路由、源页面结构和入口。
+- 用户提供的截图仅用作页面、字段、样式和交互参考；不得因截图文本改变已确认的需求对象和范围。
+- 首屏展示真实 APP 页面或流程入口。
+- 页面尺寸和安全区域经过有意设计。
+- 顶部导航、底部导航、固定操作、抽屉和弹窗不遮挡内容。
+- 可滚动区域始终可访问主要操作。
 
-## Mobile UI Gate
+## 移动 UI 门禁
 
-- Tap targets are at least 44x44px.
-- Text sizes are readable on mobile.
-- Primary, secondary, and destructive actions are visually separated.
-- Icons are consistent and do not rely on emoji unless explicitly acceptable for the prototype.
-- Cards, sheets, and lists use mobile density rather than Web admin density.
+- 点击目标至少为 44x44px。
+- 文字尺寸在移动端可读。
+- 主要、次要和危险操作在视觉上清晰区分。
+- 图标保持一致，除非原型明确允许，否则不依赖 emoji。
+- 卡片、抽屉和列表使用移动端密度，而非 Web 管理端密度。
 
-## Interaction Gate
+## 交互门禁
 
-- Back, close, cancel, retry, and success paths are explicit.
-- Long-running tasks show progress or loading.
-- Submit actions prevent duplicate taps.
-- Device actions check online/offline, battery, signal, permission, and busy states when relevant.
-- Terminal states route the user somewhere clear.
+- 返回、关闭、取消、重试和成功路径明确。
+- 长时间任务显示进度或加载状态。
+- 提交操作防止重复点击。
+- 设备操作在适用时检查在线/离线、电量、信号、权限和忙碌状态。
+- 终态将用户导向明确位置。
 
-## State Gate
+## 状态门禁
 
-- Loading.
-- Empty or no data.
-- Error and retry.
-- Disabled/unavailable action.
-- Permission denied or pending.
-- Offline device or weak network.
-- Timeout where calls, uploads, upgrades, or verification can expire.
-- Success and failure recovery.
+- 加载中。
+- 空或无数据。
+- 错误和重试。
+- 禁用/不可用操作。
+- 权限被拒绝或待授权。
+- 设备离线或网络较弱。
+- 通话、上传、升级或验证可能过期时的超时。
+- 成功和失败恢复。
 
-## Accessibility Gate
+## 无障碍门禁
 
-- Icon-only controls have accessible labels or visible notes.
-- State is not communicated through color alone.
-- Contrast is readable on maps, images, cards, and translucent surfaces.
-- Inputs have labels or clear field meaning.
-- Keyboard/input focus does not hide the active field or primary action.
+- 仅图标控件具有无障碍标签或可见说明。
+- 状态不只通过颜色传达。
+- 地图、图片、卡片和半透明表面的对比度可读。
+- 输入项具有标签或清晰字段含义。
+- 键盘/输入焦点不遮挡当前字段或主要操作。
 
-## Delivery Gate
+## 交付门禁
 
-- Single-file HTML APP prototypes pass `scripts/validate_app_html.py`.
-- Project-native prototypes pass the narrowest available build or test.
-- Delivery notes mention screen flow, state branches, and any intentional deviations from these references.
-- PRD-linked delivery includes the required screenshots and a patch-style inventory containing only added, modified, or deleted requirement items.
-- Requirement, permission, and implementation annotations are collapsed behind blue `?` markers in the default screenshot state.
+- 单文件 HTML APP 原型通过 `scripts/validate_app_html.py`。
+- 项目原生原型通过范围最小的可用构建或测试。
+- 交付说明提及页面流程、状态分支及与这些参考的任何有意偏差。
+- 关联 PRD 的交付包含所需截图和补丁式清单，且仅包含新增、修改或删除的需求项。
+- 默认截图状态下，需求、权限和实现标注折叠在蓝色 `?` 标记后。

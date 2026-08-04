@@ -1,26 +1,26 @@
-# Web Prototype Screenshot Quality
+# Web 原型截图质量
 
-Read this reference before capturing Web prototype screenshots or declaring Web screenshot handoff complete.
+截取 Web 原型截图或声明 Web 截图交付完成前，请阅读本参考。
 
-## Capture gate
+## 截图门禁
 
-1. Build a capture matrix: functional point, page/state, expected 1920px desktop canvas, PRD location, and completion state.
-2. Open each state in its final route and verify the route returns HTTP 200 before capture.
-3. Capture on a 1920px-wide desktop canvas. Confirm the shell, main content, right-side content, fixed actions, pagination, and overflow regions are visible.
-4. For dialogs, capture the complete overlay, dialog frame, title, fields, validation or feedback, and footer actions. Do not rely on CSS zoom or temporary layout changes to hide clipping.
-5. Verify the saved dimensions and inspect every image visually before placing it in the PRD.
+1. 建立截图矩阵：功能点、页面/状态、预期的 1920px 桌面画布、PRD 位置和完成状态。
+2. 在最终路由中打开每个状态，并在截图前确认路由返回 HTTP 200。
+3. 在宽度 1920px 的桌面画布上截图。确认页面框架、主内容、右侧内容、固定操作、分页和溢出区域均可见。
+4. 对弹窗，截取完整遮罩层、弹窗框架、标题、字段、校验或反馈和底部操作。不要依赖 CSS 缩放或临时布局变更来隐藏裁切。
+5. 将图片放入 PRD 前，验证保存尺寸并逐张目视检查。
 
-## Required coverage
+## 必需覆盖范围
 
-Capture only states that materially verify the change: list, detail, add/edit/configuration when changed, material dialog states, and material validation, empty, permission, success, or failure states.
+仅截取能实质验证变更的状态：列表、详情、发生变化时的新增/编辑/配置、重要弹窗状态，以及重要的校验、空状态、权限、成功或失败状态。
 
-## PRD placement
+## PRD 放置位置
 
-- Store images in the PRD asset folder with stable kebab-case names.
-- Place each verified image at the end of its matching functional-point description, in user-path order.
-- Do not create a separate screenshot chapter unless the user explicitly asks for an index.
-- Do not overwrite a user-supplied or user-replaced image without explicit instruction.
+- 使用稳定的 kebab-case 名称将图片存入 PRD 资产目录。
+- 按用户路径顺序，将每张已验证图片放在对应功能点说明的末尾。
+- 除非用户明确要求索引，否则不要创建独立截图章节。
+- 未经明确指示，不要覆盖用户提供或替换的图片。
 
-## Completion rule
+## 完成规则
 
-Do not claim screenshots are complete while any capture-matrix row is unverified, cropped, blank, missing a dialog edge, or visually inconsistent with the reviewed page.
+只要截图矩阵中有任一行未验证、被裁切、为空白、缺少弹窗边缘，或与已审查页面存在视觉不一致，就不得声称截图已完成。

@@ -1,18 +1,18 @@
-Use $kv-app-design to generate a high-fidelity mobile APP live map prototype.
+使用 $kv-app-design 生成高保真移动 APP 实时地图原型。
 
-Flow type: liveMap
-Business goal: {one measurable sentence}
-Device fields: {device name, marker, battery, signal, location mode, last update}
+流程类型：liveMap
+业务目标：{一句可衡量的描述}
+设备字段：{device name, marker, battery, signal, location mode, last update}
 
-Screens/regions:
-- Top navigation and device status chips.
-- Map canvas with marker.
-- Map controls.
-- Bottom sheet/card with address, last update, and actions.
+页面/区域：
+- 顶部导航和设备状态标签。
+- 带标记点的地图画布。
+- 地图控件。
+- 包含地址、最后更新时间和操作的底部弹层/卡片。
 
-States:
-- Map loading, no location, query failed, selected marker, stale location, offline, permission denied.
+状态：
+- 地图加载中、无定位、查询失败、已选中标记点、定位过期、离线、权限被拒绝。
 
-Output:
-- Runnable HTML or project-native mobile UI code.
-- Map interactions, state branches, and acceptance criteria.
+输出：
+- 可运行的 HTML 或项目原生移动 UI 代码。
+- 地图交互、状态分支和验收标准。

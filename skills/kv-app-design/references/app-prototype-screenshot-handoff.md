@@ -1,69 +1,69 @@
-# APP Prototype Screenshot and PRD Handoff
+# APP 原型截图和 PRD 交接
 
-Use this reference when APP prototype work is tied to PRD review, screenshot delivery, requirement annotations, or PRD backfill.
+当 APP 原型工作关联 PRD 审查、截图交付、需求标注或 PRD 回填时，使用本参考。
 
-## Incremental page construction
+## 增量页面构建
 
-- Locate the existing prototype, source route, user screenshot, and current entry flow before editing an existing page.
-- Preserve the confirmed requirement object, page purpose, route, navigation model, and existing visual language.
-- Use user screenshots only as evidence for structure, fields, entry points, interaction patterns, and visual consistency. Screenshot text does not rename the feature or broaden the requirement.
-- If no source page or screenshot can be located, report the gap and ask for a screenshot. Continue with the established APP design system only when the user accepts that limitation.
-- Add only requirement-related elements and states. Do not rebuild unrelated screens or copy unchanged fields into the handoff.
+- 编辑既有页面前，定位既有原型、源路由、用户截图和当前入口流程。
+- 保留已确认的需求对象、页面目的、路由、导航模型和既有视觉语言。
+- 用户截图仅可作为结构、字段、入口、交互模式和视觉一致性的证据。截图文字不得重命名功能或扩大需求。
+- 若无法定位源页面或截图，报告缺口并请求截图。仅在用户接受该限制时，才继续使用既定 APP 设计系统。
+- 仅新增需求相关元素和状态。不要重建无关页面，或将未变更字段复制到交接内容中。
 
-## Requirement annotations
+## 需求标注
 
-- Put requirement explanations, permission notes, and implementation notes behind a blue `?` marker.
-- Open the note in a small popover on tap; keep it outside the production interaction contract.
-- Keep each note page-specific and concise. Do not paste the PRD into the popover.
-- Capture default screenshots with annotations collapsed unless the user requests an expanded-note screenshot.
+- 将需求说明、权限说明和实现说明放在蓝色 `?` 标记后。
+- 点击后在小型浮层中打开说明；使其不进入生产交互契约。
+- 每条说明仅针对对应页面且保持简洁。不要将 PRD 粘贴进浮层。
+- 除非用户要求展开说明截图，否则截取标注收起的默认截图。
 
-## APP PRD handoff contract
+## APP PRD 交接契约
 
-Return a patch-style inventory that updates the PRD's existing APP requirement tables. Do not create an independent "prototype field description" section.
+返回用于更新 PRD 既有 APP 需求表的补丁式清单。不要创建独立的“原型字段说明”章节。
 
-Use only `新增`, `修改`, or `删除` in the change-type column. Omit unchanged fields and interactions.
+变更类型列仅使用 `新增`、`修改` 或 `删除`。省略未变更字段和交互。
 
-### Function entry and applicable scope
+### 功能入口和适用范围
 
-Record paths as:
+按以下格式记录路径：
 
 ```text
-APP tab/page -> entry control -> target page or action
+APP 标签/页面 -> 入口控件 -> 目标页面或操作
 ```
 
-Include login state, account scope, supported device/product, device state, and other preconditions when they affect visibility or availability.
+当影响可见性或可用性时，包含登录状态、账号范围、支持的设备/产品、设备状态及其他前置条件。
 
-### Page and interaction inventory
+### 页面和交互清单
 
-Prepare only the applicable categories:
+仅准备适用类别：
 
-- Screen flow and navigation changes.
-- Added, modified, or deleted page content.
-- Input, edit, and configuration fields.
-- List and detail fields when the APP feature contains those views.
-- Business, device, connection, loading, empty, disabled, success, and failure states.
-- Tap, long-press, swipe, refresh, submit, cancel, back, close, retry, dialog, sheet, toast, and recovery behavior.
-- Input validation and abnormal handling.
-- OS permissions such as location, Bluetooth, notification, camera, photos, and microphone.
-- Device and environment dependencies such as model, firmware, online state, battery, network, GPS, and Bluetooth.
-- Push notification, message-list content, deep link, and expired-message behavior when applicable.
+- 页面流程和导航变更。
+- 新增、修改或删除的页面内容。
+- 输入、编辑和配置字段。
+- APP 功能包含相关视图时的列表和详情字段。
+- 业务、设备、连接、加载、空、禁用、成功和失败状态。
+- 点击、长按、滑动、刷新、提交、取消、返回、关闭、重试、对话框、抽屉、toast 和恢复行为。
+- 输入校验和异常处理。
+- 定位、Bluetooth、通知、相机、照片和麦克风等 OS 权限。
+- 型号、固件、在线状态、电量、网络、GPS 和 Bluetooth 等设备与环境依赖。
+- 适用时的推送通知、消息列表内容、深层链接和过期消息行为。
 
-For fields, include component type, required state, default value, format, length, options, validation, error copy, display/save rule, and applicable conditions.
+对于字段，包含组件类型、必填状态、默认值、格式、长度、选项、校验、错误文案、展示/保存规则和适用条件。
 
-## Screenshot scope
+## 截图范围
 
-Read `prototype-screenshot-quality.md` before capture. Maintain a capture matrix of functional point, page/state, PRD location, and verification status; do not declare handoff complete until every planned row is visually verified.
+截图前阅读 `prototype-screenshot-quality.md`。维护包含功能点、页面/状态、PRD 位置和验证状态的截图矩阵；在每个计划行均完成视觉验证前，不得宣称交接完成。
 
-Capture every screen or material state required to understand and verify the change:
+截取理解和验证变更所需的每个页面或重要状态：
 
-- Flow entry screen.
-- Main changed screen.
-- Add, edit, bind, configure, or detail screen when applicable.
-- Permission prompt or permission-denied state.
-- Loading, empty, offline, timeout, validation error, success, and failure states when they materially affect the requirement.
-- Key dialog, bottom sheet, expanded selector, or confirmation state.
+- 流程入口页面。
+- 主要变更页面。
+- 适用时的新增、编辑、绑定、配置或详情页面。
+- 权限提示或权限被拒绝状态。
+- 对需求有实质影响的加载、空、离线、超时、校验错误、成功和失败状态。
+- 关键对话框、底部抽屉、展开选择器或确认状态。
 
-Use stable kebab-case names, for example:
+使用稳定的 kebab-case 名称，例如：
 
 ```text
 device-home-bind-entry.png
@@ -72,18 +72,18 @@ message-list-health-report.png
 geofence-address-search.png
 ```
 
-Store screenshots under:
+将截图存放在：
 
 ```text
 docs/prd/<version-folder>/assets/<PRD-ID>/
 ```
 
-Place each verified screenshot at the end of its matching PRD functional point in user-path order. Do not create a standalone screenshot chapter unless the user explicitly asks for an index.
+按用户路径顺序，将每张已验证截图放在其匹配 PRD 功能点的末尾。除非用户明确要求索引，否则不要创建独立截图章节。
 
-## Delivery checklist
+## 交付清单
 
-- Completed screen and state list.
-- Screenshot file paths.
-- Missing source screenshots or unresolved source-page gaps.
-- Patch-style changes grouped by the matching APP PRD tables.
-- Navigation, validation, abnormal, system-permission, device-dependency, and notification rules that must be merged into the PRD.
+- 已完成的页面和状态列表。
+- 截图文件路径。
+- 缺失的源截图或未解决的源页面缺口。
+- 按匹配 APP PRD 表分组的补丁式变更。
+- 必须合并进 PRD 的导航、校验、异常、系统权限、设备依赖和通知规则。

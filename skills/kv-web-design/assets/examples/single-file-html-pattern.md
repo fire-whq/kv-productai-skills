@@ -1,13 +1,13 @@
-# Single File HTML Pattern
+# 单文件 HTML 模式
 
-The current canonical Web prototype source is a Vite/React project, not a single-file HTML artifact:
+当前规范 Web 原型源代码是 Vite/React 项目，而非单文件 HTML 成品：
 
 - `../../docs/prototypes/web-design/`
 
-If a future task asks for a browser-openable single-file HTML prototype, generate it as a new artifact for that task and validate it with:
+若未来任务要求可直接在浏览器打开的单文件 HTML 原型，请为该任务生成新成品，并通过以下方式校验：
 
 ```bash
 python3 scripts/validate_admin_html.py path/to/prototype.html
 ```
 
-Do not assume `mi-coin-web-prototype.html` exists in this skill; it was removed when the canonical Web source was corrected to `docs/prototypes/web-design/`.
+不要假设此技能中存在 `mi-coin-web-prototype.html`；在规范 Web 源代码更正为 `docs/prototypes/web-design/` 时，它已被移除。

@@ -1,68 +1,68 @@
 ---
 name: kv-device-analysis
-description: Analyze Jimi IoT hardware product documents, command lists, user manuals, leaflets, slides, and protocol PDFs into JimiLife APP product requirements. Use when Codex needs to learn device documents, summarize device capabilities, map them to C-end APP features, identify alarms, classify device commands/settings, decide which controls should be exposed to consumers versus service/admin users, and write a durable Markdown or Wiki artifact for product review.
+description: 将 Jimi IoT 硬件产品文档、指令列表、用户手册、宣传页、幻灯片和协议 PDF 分析为 JimiLife APP 产品需求。适用于 Codex 需要学习设备文档、总结设备能力、映射为 C 端 APP 功能、识别告警、归类设备指令／设置、决定哪些控制项应面向消费者或服务／管理用户开放，以及编写供产品评审长期留存的 Markdown 或 Wiki 产物时。
 ---
 
-# Device Capability Analysis
+# 设备能力分析
 
-## Overview
+## 概述
 
-Use this skill to turn hardware device documents into a product-facing JimiLife APP capability analysis. The output should help product, design, frontend, backend, QA, and support teams understand what the device can do, what the C-end APP should implement, which alarms exist, and which protocol commands should be exposed or hidden.
+使用本技能将硬件设备文档转化为面向产品的 JimiLife APP 能力分析。输出应帮助产品、设计、前端、后端、QA 和支持团队理解设备能力、C 端 APP 应实现的功能、现有告警，以及哪些协议指令应开放或隐藏。
 
-When the user asks to "学习几份设备文档", "总结设备功能特性", "结合 JimiLife APP / C 端使用属性", "整理功能、告警、设备指令设置", or similar, execute the workflow below and create a durable repo artifact unless the user explicitly asks for chat-only output.
+当用户提出“学习几份设备文档”“总结设备功能特性”“结合 JimiLife APP / C 端使用属性”“整理功能、告警、设备指令设置”等类似请求时，执行以下流程并创建可长期留存的仓库产物，除非用户明确要求仅在聊天中输出。
 
-## Repository Copy Policy
+## 仓库副本策略
 
-In the ProductAI repo, treat `skills/kv-device-analysis/` as the canonical project copy. Keep `/Users/jim-kevin/.codex/skills/kv-device-analysis/` as the global discovery mirror so Codex can invoke the skill from any workspace.
+在 ProductAI 仓库中，将 `skills/kv-device-analysis/` 作为规范的项目副本。保留 `/Users/jim-kevin/.codex/skills/kv-device-analysis/` 作为全局发现镜像，使 Codex 能从任意工作区调用该技能。
 
-When updating this skill:
+更新本技能时：
 
-1. Update the ProductAI copy first.
-2. Validate the ProductAI copy.
-3. Mirror the same files to the global copy.
-4. Validate the global copy if the validator is available.
+1. 先更新 ProductAI 副本。
+2. 校验 ProductAI 副本。
+3. 将相同文件镜像至全局副本。
+4. 校验器可用时，校验全局副本。
 
-## Required Companion Skills
+## 必需的配套技能
 
-- Use the PDF skill when source materials are PDFs, image-heavy PDFs, protocol files, command lists, user manuals, leaflets, or slides.
-- Use the local `skills/kv-llm-wiki/` workflow when working inside the ProductAI repo and the user wants the result stored in the LLM Wiki.
-- Use spreadsheet skills only when the user specifically asks for Excel/CSV output.
+- 源材料为 PDF、图片较多的 PDF、协议文件、指令列表、用户手册、宣传页或幻灯片时，使用 PDF 技能。
+- 在 ProductAI 仓库内工作且用户希望将结果保存到 LLM Wiki 时，使用本地 `skills/kv-llm-wiki/` 流程。
+- 仅在用户明确要求 Excel/CSV 输出时使用表格技能。
 
-## Workflow
+## 工作流
 
-1. Resolve source files.
-   - Confirm every mentioned device document exists.
-   - Separate command/protocol PDFs, user manuals, leaflets, slides, and existing translated outputs.
-   - Prefer local source files over memory or prior summaries.
+1. 确认源文件。
+   - 确认每份提及的设备文档均存在。
+   - 区分指令／协议 PDF、用户手册、宣传页、幻灯片和已有译文输出。
+   - 优先使用本地源文件，而不是记忆或过往摘要。
 
-2. Extract source evidence.
-   - Extract text from PDFs first.
-   - Render or inspect pages when extraction is empty, garbled, or image-heavy.
-   - For command lists, capture command names, parameters, default values, replies, constraints, and notes.
-   - For manuals and leaflets, capture device positioning, hardware specs, installation, indicators, app/config instructions, selling points, and scenarios.
+2. 提取来源证据。
+   - 先从 PDF 提取文本。
+   - 提取为空、乱码或图片较多时，渲染或检查页面。
+   - 对指令列表，记录指令名、参数、默认值、回复、约束和备注。
+   - 对手册和宣传页，记录设备定位、硬件规格、安装、指示灯、APP／配置说明、卖点和场景。
 
-3. Search existing JimiLife APP/Wiki context.
-   - Search for device information, product function configuration, map location mode display, geofence display, device info pages, alarm settings, command sending, sharing permissions, and feature/version constraints.
-   - Reuse existing JimiLife rules instead of inventing new APP behavior.
-   - Record which existing Wiki pages or requirements influenced the analysis.
+3. 检索已有 JimiLife APP/Wiki 背景。
+   - 检索设备信息、产品功能配置、地图定位模式展示、电子围栏展示、设备信息页、告警设置、指令发送、共享权限以及功能／版本限制。
+   - 复用已有 JimiLife 规则，不要自行设计新的 APP 行为。
+   - 记录哪些现有 Wiki 页面或需求影响了本次分析。
 
-4. Build the product interpretation.
-   - Classify the device by real capability, not by category assumptions. For example, an asset tracker mounted on vehicles is not automatically a vehicle-control device.
-   - Decide whether controls are consumer-safe, service-only, platform-only, or not applicable.
-   - Translate protocol terms into user-facing C-end language.
-   - Avoid exposing raw command syntax to consumers unless the task is specifically about protocol documentation.
+4. 形成产品解读。
+   - 按设备真实能力分类，而非按品类假设。例如，安装在车辆上的资产定位器并不自动属于车辆控制设备。
+   - 判断控制项是否适合消费者使用、仅供服务人员使用、仅供平台使用或不适用。
+   - 将协议术语转化为面向 C 端用户的语言。
+   - 除非任务专门针对协议文档，否则避免向消费者暴露原始指令语法。
 
-5. Produce the artifact.
-   - Prefer a Markdown Wiki page in `docs/llm-wiki/operations/` for ProductAI knowledge work.
-   - Include frontmatter compatible with the JimiLife Wiki.
-   - Keep tables review-friendly and implementation-oriented.
-   - Rebuild the Wiki catalog and validate the Wiki when a page is added or modified.
+5. 产出文档。
+   - 对于 ProductAI 知识工作，优先在 `docs/llm-wiki/operations/` 中创建 Markdown Wiki 页面。
+   - 包含与 JimiLife Wiki 兼容的 YAML 元数据。
+   - 表格应便于评审并面向落地实现。
+   - 新增或修改页面后，重建 Wiki 目录并校验 Wiki。
 
-## Output Structure
+## 输出结构
 
-Use the structure in `references/output-template.md` unless the user requests a different format.
+除非用户要求其他格式，否则使用 `references/output-template.md` 中的结构。
 
-Minimum sections:
+最少包含以下章节：
 
 1. 资料范围
 2. 设备定位结论
@@ -74,38 +74,38 @@ Minimum sections:
 8. 产品落地建议
 9. 待确认问题
 
-## C-End Product Rules
+## C 端产品规则
 
-- Prefer user language: "实时位置", "历史轨迹", "安全区域", "低电提醒", "设备被移除", "外壳被打开", "工作模式", "续航优先".
-- Avoid protocol language in C-end UI: "GPRS", "M=0", "MODE,1,T1,T2", "防御", "阻塞告警" unless shown in advanced diagnostics.
-- Do not infer vehicle-control features from vehicle usage scenarios. Only use "点火", "熄火", "断油电", or "恢复油电" when the device documents clearly show ACC, relay, fuel/power cut, or equivalent vehicle-control hardware and commands.
-- Hide or restrict high-risk controls such as server, APN, network bands, factory reset, command password, SMS whitelist, and remote shutdown unless the target is admin/service tooling.
-- Present working-mode settings as product choices first: "实时优先", "续航优先", "定时定位", "自定义". Put raw reporting intervals behind advanced settings when needed.
+- 优先使用用户语言：“实时位置”“历史轨迹”“安全区域”“低电提醒”“设备被移除”“外壳被打开”“工作模式”“续航优先”。
+- 避免在 C 端 UI 中使用协议语言：“GPRS”“M=0”“MODE,1,T1,T2”“防御”“阻塞告警”，除非在高级诊断中展示。
+- 不要从车辆使用场景推断车辆控制能力。仅当设备文档明确展示 ACC、继电器、断油电或等效的车辆控制硬件和指令时，才使用“点火”“熄火”“断油电”或“恢复油电”。
+- 除非面向管理／服务工具，否则隐藏或限制服务器、APN、网络频段、恢复出厂设置、指令密码、SMS 白名单和远程关机等高风险控制项。
+- 先将工作模式设置呈现为产品选择：“实时优先”“续航优先”“定时定位”“自定义”。需要时，再将原始上报间隔放入高级设置。
 
-## Command Classification
+## 指令分类
 
-Group commands by product responsibility:
+按产品职责归类指令：
 
-- General query: firmware, parameters, battery, network, status, position, URL.
-- Basic setting: APN, server, time zone, Wi-Fi/LBS data reporting, heartbeat, sensor sensitivity, restart/factory reset, network mode.
-- Reporting and power saving: work mode, moving/static power strategy, sensor detection, corner/static reports, batch upload, identifier/battery upload.
-- Security and permission: command password, power-off limitation, remote shutdown, SMS whitelist.
-- Alarm setting: geofence, vibration, low battery, charging, power on/off, tamper/removal, cover removal, GPS blind, network blocking/jamming, overspeed.
+- 通用查询：固件、参数、电量、网络、状态、位置、URL。
+- 基础设置：APN、服务器、时区、Wi-Fi/LBS 数据上报、心跳、传感器灵敏度、重启／恢复出厂、网络模式。
+- 上报和省电：工作模式、运动／静止省电策略、传感器检测、拐点／静止上报、批量上传、标识／电量上传。
+- 安全和权限：指令密码、关机限制、远程关机、SMS 白名单。
+- 告警设置：电子围栏、震动、低电、充电、开关机、拆除、开盖、GPS 盲区、网络阻断／干扰、超速。
 
-For each command or command group, decide:
+对每个指令或指令组，确定：
 
-- APP visible and editable
-- APP visible but read-only
-- Admin/service only
-- Platform/internal only
-- Not applicable or unsafe for this product
+- APP 可见且可编辑
+- APP 可见但只读
+- 仅限管理／服务人员
+- 仅限平台／内部人员
+- 不适用于本产品或使用不安全
 
-## Validation
+## 校验
 
-Before finishing:
+完成前：
 
-- Verify the artifact exists and is searchable if written to Wiki.
-- Run `rebuild_index.py` and `validate_wiki.py` for ProductAI Wiki pages.
-- State whether validation passed.
-- If validation fails because of pre-existing repository issues, distinguish those from the new artifact.
-- Mention unrelated dirty worktree changes only when they affect the user.
+- 若已写入 Wiki，确认产物存在且可被检索。
+- 对 ProductAI Wiki 页面运行 `rebuild_index.py` 和 `validate_wiki.py`。
+- 说明校验是否通过。
+- 若校验因仓库既有问题失败，区分该问题与新增产物的问题。
+- 仅在无关的脏工作区改动会影响用户时才提及。

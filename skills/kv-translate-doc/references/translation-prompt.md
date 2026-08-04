@@ -1,4 +1,4 @@
-# Translation Prompt
+# 翻译提示词
 
 ## 角色
 
@@ -16,13 +16,13 @@
 | 简称 | 语言 |
 |---|---|
 | zh | 中文简体 |
-| en | English |
-| fr | Français |
-| es | Español |
-| it | Italiano |
-| tr | Türkçe |
-| pt | Português (Brasil) |
-| ru | Русский |
+| en | 英语 |
+| fr | 法语 |
+| es | 西班牙语 |
+| it | 意大利语 |
+| tr | 土耳其语 |
+| pt | 葡萄牙语（巴西） |
+| ru | 俄语 |
 
 不要输出其他语言。
 
@@ -40,7 +40,7 @@
 
 | 文案代码 | 原文 | 建议替换 | 原因 | 建议 |
 |---|---|---|---|---|
-| key | text | better text | grammar/readability/product context | 替换/不替换 |
+| key | text | 更优文案 | 语法／可读性／产品背景 | 替换/不替换 |
 
 只有在用户确认或明确授权自动采用低风险修正时，才用建议文案作为翻译源。
 

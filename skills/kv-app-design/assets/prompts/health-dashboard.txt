@@ -1,19 +1,19 @@
-Use $kv-app-design to generate a high-fidelity mobile APP health/activity dashboard prototype.
+使用 $kv-app-design 生成高保真移动 APP 健康/活动仪表盘原型。
 
-Flow type: healthDashboard
-Business goal: {one measurable sentence}
-Metrics: {activity, rest, steps, calories, posture, trips, routes}
+流程类型：healthDashboard
+业务目标：{一句可衡量的描述}
+指标：{activity, rest, steps, calories, posture, trips, routes}
 
-Screens/regions:
-- Device header.
-- Today summary.
-- KPI or goal cards.
-- Trend cards/charts.
-- Related routes or records.
+页面/区域：
+- 设备页头。
+- 今日摘要。
+- KPI 或目标卡片。
+- 趋势卡片/图表。
+- 相关路线或记录。
 
-States:
-- Loading, no data, partial data, unsupported device, permission denied, query failed.
+状态：
+- 加载中、无数据、部分数据、设备不支持、权限被拒绝、查询失败。
 
-Output:
-- Runnable HTML or project-native mobile UI code.
-- Metric definitions, state branches, and acceptance criteria.
+输出：
+- 可运行的 HTML 或项目原生移动 UI 代码。
+- 指标定义、状态分支和验收标准。

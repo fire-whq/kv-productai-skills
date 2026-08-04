@@ -1,10 +1,10 @@
-# Web and APP PRD Structures
+# Web 和 APP PRD 结构
 
-Use this reference when creating or restructuring a PRD that contains page, field, prototype, or interaction requirements.
+创建或重构包含页面、字段、原型或交互需求的 PRD 时，使用本参考。
 
-## Shared top-level structure
+## 通用顶层结构
 
-Use this order for Web, APP, and mixed-client PRDs:
+Web、APP 和混合端 PRD 使用以下顺序：
 
 1. 基本信息
 2. 背景与目标
@@ -16,19 +16,19 @@ Use this order for Web, APP, and mixed-client PRDs:
 8. 开放问题
 9. 变更记录
 
-Place prototype screenshots before acceptance criteria. Keep source references and internal maintenance notes outside the TAPD publish payload.
+将原型截图置于验收标准之前。来源引用和内部维护记录应置于 TAPD 发布载荷之外。
 
-## Shared table rules
+## 通用表格规则
 
-- Create the applicable requirement tables when the PRD is first written; prototype backfill updates those same tables.
-- Never add a second "prototype field description", "prototype handoff", or equivalent duplicate section.
-- Use only `新增`, `修改`, or `删除` in change-type columns. Omit unchanged fields, controls, paths, and interactions from the PRD body.
-- Split categories into separate tables. Do not combine filters, list columns, form fields, detail fields, states, and interactions into one catch-all table.
-- Remove an inapplicable subsection instead of leaving an empty table.
+- 首次编写 PRD 时创建适用的需求表格；原型回填更新这些相同的表格。
+- 绝不新增第二个“原型字段说明”“原型交接”或等效的重复章节。
+- 变更类型列仅使用 `新增`、`修改` 或 `删除`。在 PRD 正文中省略未变化的字段、控件、路径和交互。
+- 按类别拆分为独立表格。不要将筛选条件、列表字段、表单字段、详情字段、状态和交互合并为一个大杂烩表格。
+- 对不适用的子章节直接删除，不要保留空表格。
 
-## Web requirement structure
+## Web 需求结构
 
-Use these subsections under `4. 需求说明`:
+在 `4. 需求说明` 下使用以下子章节：
 
 1. 功能路径与权限
 2. 筛选条件
@@ -38,11 +38,11 @@ Use these subsections under `4. 需求说明`:
 6. 状态枚举
 7. 操作与交互规则
 
-Function paths use `菜单 -> 功能/页面`. Permission types use only `菜单权限`, `功能权限`, or `无权限`.
+功能路径使用 `菜单 -> 功能/页面`。权限类型仅使用 `菜单权限`、`功能权限` 或 `无权限`。
 
-## APP requirement structure
+## APP 需求结构
 
-Use these subsections under `4. 需求说明`:
+在 `4. 需求说明` 下使用以下子章节：
 
 1. 功能入口与适用范围
 2. 页面流程与导航关系
@@ -55,8 +55,8 @@ Use these subsections under `4. 需求说明`:
 9. 系统权限与设备能力依赖
 10. 消息、通知与跳转规则（按需）
 
-APP paths use `APP tab/page -> entry control -> target page or action`. Record login state, account scope, supported product/device, device state, and other preconditions when they affect availability.
+APP 路径使用 `APP tab/page -> entry control -> target page or action`。登录状态、账号范围、支持的产品／设备、设备状态及其他前置条件会影响可用性时，应予以记录。
 
-## Mixed Web and APP PRDs
+## 混合 Web 和 APP PRD
 
-Use one mixed PRD only when Web and APP changes are one strongly cohesive capability with one release and acceptance loop. Separate the Web and APP tables inside `4. 需求说明`; do not merge unlike field categories.
+仅当 Web 和 APP 变更构成同一个紧密关联的能力，且共用一次发布和验收闭环时，才使用一份混合 PRD。在 `4. 需求说明` 内分开设置 Web 和 APP 表格；不要合并不同类别的字段。

@@ -1,26 +1,26 @@
-# APP Prototype Screenshot Quality
+# APP 原型截图质量
 
-Read this reference before capturing APP prototype screenshots or declaring APP screenshot handoff complete.
+截取 APP 原型截图或宣称 APP 截图交接完成前，阅读本参考。
 
-## Capture gate
+## 截图门禁
 
-1. Build a capture matrix: functional point, page/state, expected 375×812 viewport, PRD location, and completion state.
-2. Open each state in an independent route or reproducible state, set the mobile viewport to 375×812, then reload.
-3. Check safe areas, fixed actions, keyboard overlap, horizontal clipping, and the complete scroll range.
-4. Capture the full page. For long pages, use one verified long image or ordered continuous segments; never substitute the first viewport for the full page.
-5. Verify the saved image dimensions and inspect the image visually before placing it in the PRD.
+1. 建立截图矩阵：功能点、页面/状态、预期 375×812 视口、PRD 位置和完成状态。
+2. 在独立路由或可复现状态中打开每个状态，将移动视口设为 375×812，然后重新加载。
+3. 检查安全区域、固定操作、键盘遮挡、水平裁切和完整滚动范围。
+4. 截取整页。对于长页面，使用一张已验证的长图或按顺序连续的分段；绝不可用首屏代替整页。
+5. 放入 PRD 前，验证保存的图片尺寸并进行视觉检查。
 
-## Required coverage
+## 必需覆盖范围
 
-Capture only states that materially verify the change: entry, changed main page, relevant add/edit/detail or configuration page, and material empty, error, offline, timeout, permission, confirmation, success, or failure states.
+仅截取能实质验证变更的状态：入口、已变更的主页面、相关新增/编辑/详情或配置页面，以及重要的空、错误、离线、超时、权限、确认、成功或失败状态。
 
-## PRD placement
+## PRD 放置
 
-- Store images in the PRD asset folder with stable kebab-case names.
-- Place each verified image at the end of its matching functional-point description, in user-path order.
-- Do not create a separate screenshot chapter unless the user explicitly asks for an index.
-- Do not overwrite a user-supplied or user-replaced image without explicit instruction.
+- 将图片以稳定的 kebab-case 名称存放在 PRD 资源目录中。
+- 按用户路径顺序，将每张已验证图片放在匹配功能点说明的末尾。
+- 除非用户明确要求索引，否则不要创建独立的截图章节。
+- 未经明确指示，不得覆盖用户提供或用户替换的图片。
 
-## Completion rule
+## 完成规则
 
-Do not claim screenshots are complete while any capture-matrix row is unverified, cropped, blank, wrong-sized, or visually inconsistent with the reviewed page.
+只要截图矩阵中任一行未验证、被裁切、空白、尺寸错误，或与审查页面视觉不一致，就不得宣称截图已完成。

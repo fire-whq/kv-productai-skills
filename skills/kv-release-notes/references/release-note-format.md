@@ -1,8 +1,8 @@
-# Release Note Format
+# 版本说明格式
 
-Use the same concise Markdown style as the provided version update sample, but replace product-specific headings with the actual target product.
+使用与提供的版本更新示例相同的简洁 Markdown 风格，但将产品专属标题替换为实际目标产品。
 
-## Structure
+## 结构
 
 ```markdown
 # <product> <version> 版本更新说明
@@ -39,7 +39,7 @@ Use the same concise Markdown style as the provided version update sample, but r
 ### 版本更新内容
 ```
 
-For JimiLife release notes, add this block only after the APP release-information gate is completed. Use the four user-confirmed version numbers exactly as provided; do not derive them from the release version or substitute `TBD`. List each APP's store availability separately. If the user explicitly confirms that the version has no APP release, omit this block and the app-store availability block.
+对于 JimiLife 版本说明，仅在完成 APP 发布信息门槛后新增此区块。严格使用用户确认的四个版本号；不要从发布版本推导，也不要以 `TBD` 替代。分别列出每个 APP 的应用商店上架状态。若用户明确确认该版本没有 APP 发布，省略此区块和应用商店上架状态区块。
 
 ```markdown
 ### APP 版本信息
@@ -69,17 +69,17 @@ For JimiLife release notes, add this block only after the APP release-informatio
 * LocPulse：<已上架、审核中或不发布的应用商店及状态>
 ```
 
-Then add sections as needed. Omit sections with no customer-facing release content and number the remaining sections consecutively:
+然后按需添加章节。省略没有面向客户发布内容的章节，并连续编号剩余章节：
 
 - `#### 一、APP 功能需求`
 - `#### 二、SaaS 功能需求`
 - `#### 三、BUG&问题修复`
 
-Do not include an `内部功能` section, including empty "not found" text.
+不要包含 `内部功能` 章节，包括空的“未找到”文字。
 
-## Requirement Item Pattern
+## 需求条目格式
 
-For feature requirements:
+功能需求：
 
 ```markdown
 **1. <需求标题>**【核心需求】
@@ -90,25 +90,25 @@ For feature requirements:
 | **适用对象** | <适用客户、设备、区域、APP/SaaS，未知则写 TBD 或通用> |
 | **<能力点>** | <一句话说明> |
 
-> 背景：<only when useful>
+> 背景：<仅在有用时填写>
 
-> 限制条件：<only when useful>
+> 限制条件：<仅在有用时填写>
 
 > UI 截图：待补充（<页面或功能标题>）
 ```
 
-Rules:
+规则：
 
-- Keep `【核心需求】` only for user-visible major features or product launch highlights.
-- Use a two-column table for feature points when there are two or more points.
-- Use a simple paragraph when the item is small.
-- Do not embed flowcharts, prototype images, or Wiki inline images in the generated document.
-- When a feature needs UI evidence, add only `> UI 截图：待补充（<页面或功能标题>）` after the item so the user can manually add screenshots later.
-- Include firmware versions, app visibility conditions, whitelist rules, region/node limits, role limits, or delayed availability as blockquotes.
-- If TAPD status says shipped but the requirement text says "temporarily unavailable" or similar, keep the caveat.
-- Do not add any `（ID<id>）`, `（关联 ID<id>）`, story id, bug id, or wiki id suffix to headings. If an item is only derived from another requirement, write a clean customer-facing heading without the association suffix.
+- 仅对用户可见的重大功能或产品发布亮点保留 `【核心需求】`。
+- 功能点达到两项或以上时，使用双列表格。
+- 条目较小时，使用简单段落。
+- 不要在生成文档中嵌入流程图、原型图片或 Wiki 内嵌图片。
+- 功能需要 UI 证据时，仅在条目后添加 `> UI 截图：待补充（<页面或功能标题>）`，便于用户后续手动补充截图。
+- 将固件版本、APP 可见条件、白名单规则、地区／节点限制、角色限制或延迟可用性写为引用块。
+- 若 TAPD 状态显示已发布，但需求文字写有“暂不可用”或类似说明，保留该限制。
+- 不要在标题中添加任何 `（ID<id>）`、`（关联 ID<id>）`、故事 ID、缺陷 ID 或 Wiki ID 后缀。条目仅由其他需求推导时，使用无关联后缀的简洁面向客户标题。
 
-For bug fixes:
+缺陷修复：
 
 ```markdown
 #### 三、BUG&问题修复
@@ -118,41 +118,41 @@ For bug fixes:
 | 1 | <问题> | <已修复 or TAPD 状态> |
 ```
 
-Rules:
+规则：
 
-- Include TAPD defects whose `缺陷发现阶段` is `生产`.
-- Include defect-to-requirement stories where `bug_id` is non-empty and not `0`/`null`, or where the title contains `Bug转需求` / `缺陷转需求`.
-- Merge duplicate rows when a defect-to-requirement story points to a production-stage defect already included from `bug list`.
-- Use the user-visible problem summary as the `问题`; do not copy full reproduction steps unless they are needed to understand the fix.
-- Do not include a `来源` column or source IDs in the generated table.
-- Map TAPD `closed` / `已关闭` to `已修复`.
-- Omit rejected/已驳回 defects or requirements from `BUG&问题修复`.
-- If the defect phase cannot be verified from TAPD output, mark the row as `待确认（缺陷发现阶段未返回）` instead of assuming it is production.
+- 纳入 `缺陷发现阶段` 为 `生产` 的 TAPD 缺陷。
+- 纳入 `bug_id` 非空且不为 `0`/`null` 的缺陷转需求故事，或标题包含 `Bug转需求` / `缺陷转需求` 的故事。
+- 缺陷转需求故事指向已从 `bug list` 纳入的生产阶段缺陷时，合并重复行。
+- 使用用户可见的问题摘要作为 `问题`；除非理解修复所必需，否则不复制完整复现步骤。
+- 生成表格中不要包含 `来源` 列或来源 ID。
+- 将 TAPD `closed` / `已关闭` 映射为 `已修复`。
+- 从 `BUG&问题修复` 中省略 `rejected`／已驳回的缺陷或需求。
+- 若无法从 TAPD 输出校验缺陷阶段，将该行标为 `待确认（缺陷发现阶段未返回）`，不要假定其为生产阶段。
 
-## Classification Guide
+## 分类指引
 
-- APP 功能需求: mobile app UX, device pages, Bluetooth flows, login/registration, map selection, notifications shown in APP.
-- SaaS 功能需求: backend/admin/product configuration, PaaS/SaaS protocol parsing, server-side feature switches, message dispatch, web management pages.
-- BUG&问题修复: defect corrections, copy fixes, inconsistent state fixes, failure handling fixes.
-- BUG&问题修复 also includes TAPD bugs whose discovery phase is `生产` and TAPD stories converted from defects.
+- APP 功能需求：移动 APP 体验、设备页面、蓝牙流程、登录／注册、地图选择、在 APP 中展示的通知。
+- SaaS 功能需求：后台／管理端／产品配置、PaaS/SaaS 协议解析、服务端功能开关、消息下发、Web 管理页面。
+- BUG&问题修复：缺陷修正、文案修正、状态不一致修正、失败处理修正。
+- BUG&问题修复也包括发现阶段为 `生产` 的 TAPD 缺陷，以及由缺陷转化而来的 TAPD 故事。
 
-If one TAPD requirement spans APP and SaaS, place it under the primary user-facing surface and mention backend support in its table. Split only when the Wiki evidence clearly describes independent APP and SaaS deliverables.
+若一项 TAPD 需求同时覆盖 APP 和 SaaS，将其放在主要面向用户的产品面下，并在其表格中说明后台支持。仅当 Wiki 证据明确描述独立的 APP 和 SaaS 交付物时才拆分。
 
-Do not output internal-only testing, hidden developer modes, whitelist-only tooling, diagnostics, or data collection as an `内部功能` release section. If such items have no customer-visible change, leave them out of the generated document.
+不要将仅内部测试、隐藏开发者模式、仅限白名单的工具、诊断或数据采集输出为 `内部功能` 发布章节。这些条目若没有面向客户的变更，则不要写入生成文档。
 
-## Writing Style
+## 撰写风格
 
-- Write for sales, customer success, and customers. The document should help them quickly understand what changed, why it matters, who can use it, and what to注意.
-- Prefer release-note language over PRD language: what changed, where users see it, what customer value it creates, and what constraints matter.
-- Use simple Chinese and short sentences. Avoid professional jargon, internal system names, raw field names, class names, protocol details, API names, and implementation terms unless they affect customer use.
-- When a technical term is unavoidable, explain it once in plain language, for example `设备无线升级（OTA）` or `蓝牙辅助连接（用于近距离配网/唤醒）`.
-- Convert technical details into customer-facing meaning:
+- 面向销售、客户成功团队和客户撰写。文档应帮助他们快速理解变更内容、价值、适用对象和注意事项。
+- 优先使用版本说明语言，而不是 PRD 语言：说明变更内容、用户在哪看到、创造何种客户价值、有哪些重要限制。
+- 使用简明中文和短句。除非影响客户使用，否则避免专业术语、内部系统名称、原始字段名、类名、协议细节、API 名称和实现术语。
+- 技术术语不可避免时，用通俗语言解释一次，例如 `设备无线升级（OTA）` 或 `蓝牙辅助连接（用于近距离配网/唤醒）`。
+- 将技术细节转换为面向客户的含义：
   - "新增字段/接口/协议" -> "支持展示/配置/同步某类信息";
   - "服务端策略/开关" -> "可按客户或设备场景灵活开启";
   - "兼容某固件版本" -> "仅适用于指定固件及以上设备".
-- If a requirement is customer-specific, mention the customer or customer type only when Wiki/TAPD evidence supports it. Otherwise use `销售、客户（通用版）`.
-- Do not include full acceptance criteria, task breakdowns, internal debates, or raw TAPD fields.
-- Keep IDs only in internal validation notes for traceability. Do not show requirement/story IDs in feature headings.
-- Use `TBD` for missing non-APP release metadata, such as dates. Never use it for APP versions or app-store availability after the APP release-information gate; request the missing information instead.
-- Do not include `内部功能`, `版本进度`, `目标客户/读者`, or `证据与校验记录` sections/fields in the generated document.
-- Default SaaS, APP, and named product-surface statuses to `已上线` unless the user or evidence provides a different value.
+- 需求为客户专属时，仅在 Wiki/TAPD 证据支持时提及客户或客户类型；否则使用 `销售、客户（通用版）`。
+- 不要包含完整验收标准、任务拆分、内部讨论或原始 TAPD 字段。
+- ID 仅保留在内部校验记录中用于追溯。不要在功能标题中展示需求／故事 ID。
+- 日期等缺少的非 APP 发布元数据使用 `TBD`。完成 APP 发布信息门槛后，绝不将其用于 APP 版本或应用商店上架状态；应请求补充缺失信息。
+- 生成文档中不要包含 `内部功能`、`版本进度`、`目标客户/读者` 或 `证据与校验记录` 章节／字段。
+- 除非用户或证据提供了其他值，否则 SaaS、APP 和具名产品面的状态默认使用 `已上线`。

@@ -1,97 +1,97 @@
-# Prototype Screenshot and PRD Handoff
+# 原型截图与 PRD 交付
 
-Use this reference when Web prototype work is tied to PRD review, screenshot delivery, or PRD field backfill.
+当 Web 原型工作关联 PRD 审查、截图交付或 PRD 字段回填时，使用本参考。
 
-## Incremental page construction
+## 页面增量构建
 
-- Locate the existing prototype, screenshot, route, and source page before changing an existing page; preserve its structure and interaction model unless the user asks for a redesign.
-- Add requirements incrementally: filters, columns, buttons, status labels, blocks, dialogs, and detail sections should extend the existing screen.
-- If a modified page has no screenshot or source page, pause and ask the user to provide it; if the user cannot provide one, create a new page using the existing design system and mark the source gap.
-- Treat user screenshots as references for page structure, fields, styles, and interactions only. Screenshot content must not rename the requirement object or broaden its scope.
-- Cover affected operations: add, edit, configure, delete, import, export, audit, confirm, revoke, payment confirmation, reconciliation confirmation, detail, and abnormal prompts.
-- Treat import and export as function-permission actions.
+- 修改已有页面前，定位现有原型、截图、路由和源页面；除非用户要求重设计，否则保留其结构和交互模型。
+- 增量添加需求：筛选项、列、按钮、状态标签、区块、弹窗和详情分区均应扩展现有页面。
+- 若修改页面没有截图或源页面，请暂停并要求用户提供；若用户无法提供，则使用现有设计系统创建新页面并标记源页面缺口。
+- 用户截图只作为页面结构、字段、样式和交互参考。截图内容不得重命名需求对象或扩大其范围。
+- 覆盖受影响的操作：新增、编辑、配置、删除、导入、导出、审核、确认、撤销、支付确认、对账确认、详情和异常提示。
+- 将导入和导出视为功能权限操作。
 
-## Requirement annotations
+## 需求标注
 
-- Keep requirement notes hidden by default behind a blue `?` annotation marker.
-- Show the annotation in a popover on click or hover.
-- Include the requirement version in the annotation, such as `V2.13.0`.
-- Keep each annotation page-specific; do not paste a full PRD into the popover.
-- Screenshot the default collapsed state unless the user requests expanded annotation screenshots.
+- 默认将需求说明隐藏在蓝色 `?` 标注标记后。
+- 点击或悬停时在浮层中展示标注。
+- 标注中包含需求版本，例如 `V2.13.0`。
+- 每个标注仅针对当前页面；不要在浮层中粘贴完整 PRD。
+- 除非用户要求展开标注截图，否则截取默认收起状态。
 
-## Unified PRD handoff
+## 统一 PRD 交付
 
-Prepare a patch for the PRD's existing tables. Do not generate a separate "prototype field description" section and do not repeat fields already documented in the PRD.
+为 PRD 现有表格准备补丁。不要生成独立的“原型字段说明”章节，也不要重复 PRD 已记录的字段。
 
-Use only `新增`, `修改`, or `删除` as change types. Omit unchanged paths, fields, controls, and interactions.
+仅使用 `新增`、`修改` 或 `删除` 作为变更类型。省略未变更的路径、字段、控件和交互。
 
-## Function path and permission changes
+## 功能路径和权限变更
 
-Prepare changed items for the PRD's existing function-path table with:
+按以下格式为 PRD 现有功能路径表准备变更项：
 
-|Menu path|Page / function|Permission type|Notes|
+|菜单路径|页面/功能|权限类型|说明|
 |---|---|---|---|
 
-Permission type must be one of:
+权限类型必须为以下之一：
 
-- `菜单权限`: menu entry or list page.
-- `功能权限`: add, edit, delete, import, export, audit, confirm, revoke, payment confirmation, reconciliation confirmation, or other controlled operation.
-- `无权限`: passive detail, preview, or display-only content that follows a parent permission.
+- `菜单权限`：菜单入口或列表页面。
+- `功能权限`：新增、编辑、删除、导入、导出、审核、确认、撤销、支付确认、对账确认或其他受控操作。
+- `无权限`：遵循父级权限的被动详情、预览或仅展示内容。
 
-## Field changes for PRD handoff
+## PRD 交付的字段变更
 
-For filters and form fields, capture:
+对筛选项和表单字段，记录：
 
-- Field name.
-- Control type.
-- Length.
-- Required or optional.
-- Limits and validation.
-- Default value.
-- Options.
-- Display or save rule.
+- 字段名称。
+- 控件类型。
+- 长度。
+- 必填或选填。
+- 限制和校验。
+- 默认值。
+- 选项。
+- 展示或保存规则。
 
-Use consistent control names: input, textarea, single-select dropdown, multi-select dropdown, radio, checkbox, date picker, datetime picker, datetime range picker, file upload, image upload, text display, table, button, and switch.
+使用一致的控件名称：输入框、多行输入框、单选下拉框、多选下拉框、单选框、复选框、日期选择器、日期时间选择器、日期时间范围选择器、文件上传、图片上传、文本展示、表格、按钮和开关。
 
-For list and detail pages, capture only changed items:
+对列表和详情页面，仅记录变更项：
 
-- Added, modified, or deleted fields.
-- Operation-column buttons.
-- Status enum labels.
-- Pagination.
-- Wrapping behavior.
-- Attachment preview.
-- Thumbnail and large-image preview.
-- Export button placement.
-- Task-center download behavior.
+- 新增、修改或删除的字段。
+- 操作列按钮。
+- 状态枚举标签。
+- 分页。
+- 换行行为。
+- 附件预览。
+- 缩略图和大图预览。
+- 导出按钮位置。
+- 任务中心下载行为。
 
-Group the handoff by the PRD's existing sections: filters, list, add/edit/config form, detail, state enums, and interaction rules. Patch those tables in place during backfill.
+按 PRD 现有分区组织交付内容：筛选、列表、新增/编辑/配置表单、详情、状态枚举和交互规则。回填时直接修补这些表格。
 
-## Export behavior
+## 导出行为
 
-- Match the existing platform export button or dropdown style.
-- Unless export parameters are required by the feature, clicking export immediately creates an asynchronous task.
-- Show the existing task-center success prompt after task creation; do not add a pre-export confirmation dialog.
-- Keep import behavior separate and follow the existing import component and task-center flow.
+- 匹配现有平台的导出按钮或下拉样式。
+- 除非功能要求导出参数，点击导出后立即创建异步任务。
+- 创建任务后显示现有任务中心成功提示；不要增加导出前确认弹窗。
+- 导入行为保持独立，并遵循现有导入组件和任务中心流程。
 
-## Screenshot scope
+## 截图范围
 
-Read `prototype-screenshot-quality.md` before capture. Maintain a capture matrix of functional point, page/state, PRD location, and verification status; do not declare handoff complete until every planned row is visually verified.
+截图前阅读 `prototype-screenshot-quality.md`。维护包含功能点、页面/状态、PRD 位置和验证状态的截图矩阵；每一计划项均经过视觉验证前，不得声明交付完成。
 
-Capture every page or state needed for review:
+截取审查所需的每个页面或状态：
 
-- List page.
-- Add page.
-- Edit page.
-- Configure page.
-- Detail page.
-- Audit page.
-- Confirm page.
-- Delete confirmation dialog.
-- Abnormal prompt.
-- Key expanded interaction state when material.
+- 列表页面。
+- 新增页面。
+- 编辑页面。
+- 配置页面。
+- 详情页面。
+- 审核页面。
+- 确认页面。
+- 删除确认弹窗。
+- 异常提示。
+- 重要时的关键展开交互状态。
 
-Name screenshots in stable kebab-case, for example:
+使用稳定的 kebab-case 为截图命名，例如：
 
 ```text
 withdraw-management-list.png
@@ -101,27 +101,27 @@ app-management-edit.png
 withdraw-fee-template-delete-confirm.png
 ```
 
-Store screenshots under the PRD asset folder:
+将截图存放在 PRD 资产目录下：
 
 ```text
 docs/prd/<version-folder>/assets/<PRD-ID>/
 ```
 
-Example:
+示例：
 
 ```text
 docs/prd/V2.13.0 -分润优化需求/assets/P0003/
 ```
 
-Place each verified screenshot at the end of its matching PRD functional point in user-path order. Do not create a standalone screenshot chapter unless the user explicitly asks for an index.
+按用户路径顺序，将每张已验证截图放在对应 PRD 功能点的末尾。除非用户明确要求索引，否则不要创建独立截图章节。
 
-## Delivery checklist
+## 交付检查清单
 
-Return these items after prototype work:
+原型工作完成后返回以下项目：
 
-- Completed page list.
-- Screenshot file paths.
-- Missing source screenshots or unresolved page gaps.
-- Function path and permission inventory.
-- Patch-style changes grouped by filters, list, add/edit/config form, detail, status enums, and interactions.
-- Confirmation that unchanged fields were omitted.
+- 已完成页面列表。
+- 截图文件路径。
+- 缺失的源截图或未解决的页面缺口。
+- 功能路径和权限清单。
+- 按筛选、列表、新增/编辑/配置表单、详情、状态枚举和交互分组的补丁式变更。
+- 确认已省略未变更字段。

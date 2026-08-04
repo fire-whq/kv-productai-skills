@@ -1,63 +1,63 @@
-# Admin HTML Prototype AI Instructions
+# 管理后台 HTML 原型 AI 说明
 
-Use this pack when generating, revising, or reviewing enterprise middle/back-office web prototypes.
+生成、修改或审查企业中后台 Web 原型时，使用此文件包。
 
-## Required Context
+## 必需上下文
 
-Read these files before making UI decisions:
+作出 UI 决策前，请阅读以下文件：
 
-1. `DESIGN.md` - visual tokens, layout rules, page recipes, interaction states, and quality gates.
-2. `COMPONENTS.md` - reusable admin component contracts, props, slots, page assembly patterns, and fallback rules.
+1. `DESIGN.md`：视觉 Token、布局规则、页面配方、交互状态和质量门禁。
+2. `COMPONENTS.md`：可复用管理后台组件契约、props、slots、页面组装模式和兜底规则。
 
-## Working Rules
+## 工作规则
 
-- Build the actual admin screen first. Do not create a marketing landing page or decorative hero unless explicitly requested.
-- Default to high-fidelity, dense, light-theme enterprise admin UI.
-- Prefer the component contracts in `COMPONENTS.md`; if a component is missing, use Element Plus-compatible behavior and state names.
-- Use `DESIGN.md` tokens as the visual source of truth for color, spacing, radius, typography, and layout.
-- Treat screenshots, Figma/MasterGo links, and existing pages as task-local references for layout and interaction only. Do not copy project-specific names, URLs, node IDs, or one-off business labels into reusable rules.
-- Include relevant states: loading, empty, error, disabled, validation, success/failure recovery, and permission limits where applicable.
-- Keep interfaces information-dense and scannable: filters, toolbar actions, tables, pagination, dialogs, fixed actions, and status feedback should be explicit.
+- 先构建真实管理后台页面。除非明确要求，否则不要创建营销落地页或装饰性主视觉。
+- 默认使用高保真、信息密集的浅色企业管理后台 UI。
+- 优先使用 `COMPONENTS.md` 中的组件契约；组件缺失时，使用兼容 Element Plus 的行为和状态名称。
+- 使用 `DESIGN.md` Token 作为颜色、间距、圆角、排版和布局的视觉真源。
+- 截图、Figma/MasterGo 链接和已有页面只作为当前任务的布局和交互参考。不要将项目专有名称、URL、节点 ID 或一次性业务标签复制到可复用规则中。
+- 适用时包含相关状态：加载中、空状态、错误、禁用、校验、成功/失败恢复和权限限制。
+- 保持界面信息密集且易于扫读：筛选、工具栏操作、表格、分页、弹窗、固定操作和状态反馈都应明确。
 
-## Output Requirements
+## 输出要求
 
-For prototype generation:
+生成原型时：
 
-- Produce runnable HTML/CSS/JS or project-native UI code.
-- State which page regions map to which component contracts.
-- Explain key interactions and state branches.
+- 提供可运行的 HTML/CSS/JS 或项目原生 UI 代码。
+- 说明每个页面区域映射至哪些组件契约。
+- 解释关键交互和状态分支。
 
-For design review:
+设计审查时：
 
-- Lead with concrete issues.
-- Reference the affected UI area or file/line when available.
-- Tie each issue to `DESIGN.md` or `COMPONENTS.md`.
+- 以具体问题开头。
+- 可用时引用受影响的 UI 区域或文件/行。
+- 将每个问题关联至 `DESIGN.md` 或 `COMPONENTS.md`。
 
-For requirement-to-page work:
+需求转页面工作时：
 
-- Return page structure, component map, state branches, interaction rules, acceptance criteria, and fallback components.
+- 返回页面结构、组件映射、状态分支、交互规则、验收标准和兜底组件。
 
-## Starter Prompt
+## 起始提示词
 
 ```text
-Use the Admin HTML Prototype pack.
-Read AI_INSTRUCTIONS.md, DESIGN.md, and COMPONENTS.md.
+使用管理后台 HTML 原型文件包。
+阅读 AI_INSTRUCTIONS.md、DESIGN.md 和 COMPONENTS.md。
 
-Task:
-{describe the page or review request}
+任务：
+{描述页面或审查请求}
 
-Page type:
+页面类型：
 {list | form | detail | dashboard | dialogFlow}
 
-Business goal:
-{one measurable sentence}
+业务目标：
+{一句可衡量的描述}
 
-Main entity and fields:
-{entity, fields, statuses, actions}
+主实体和字段：
+{实体、字段、状态、操作}
 
-Component scope:
+组件范围：
 {Table/Search/Form/Descriptions/Dialog/FixedAction/etc.}
 
-Output:
+输出：
 {HTML prototype | Vue/Element Plus component plan | design review | acceptance criteria}
 ```
